@@ -13,4 +13,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`.
 Každá změna ve větvi `main` je za 1–2 minuty online.
 
 ## Verze
-- `honzik-v1` – původní hra, jak ji Honzík vytvořil na mobilu (beze změn). Kdykoli se k ní lze vrátit.
+- `verze/honzik-v1.html` – původní hra, jak ji Honzík vytvořil na mobilu (beze změn). Hratelná na https://jansevcik-ai.github.io/3d-arena/verze/honzik-v1.html
