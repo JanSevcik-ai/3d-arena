@@ -47,6 +47,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #ov{position:fixed;inset:0;z-index:10;background:#0b0f1aee;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px;overflow:auto}
 #ov h1{margin:0;font-size:40px;letter-spacing:2px}
 #ov p{margin:0;max-width:380px;line-height:1.5;opacity:.85}
+#svi{font-size:15px;color:#ffd84d;opacity:1!important}
+#rs{padding:8px 14px;font-size:13px;border:1px solid #fff4;border-radius:10px;background:transparent;color:#e8ecf5;opacity:.75}
 #go{padding:14px 40px;font-size:20px;font-weight:700;border:0;border-radius:12px;background:var(--ac);color:#fff}
 </style></head><body>
 <div id="hud"><div id="hp"><i id="hpf"></i></div>
@@ -63,7 +65,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="ov"><h1>ARENA 3D</h1>
 <p>Levý palec: pohyb. Pravý palec: rozhlížení. PAL střílí, SKOK skáče (přeskočíš auto i popelnici), RYCHLOST 3× zapne sprint. Z každého nepřítele spadne coin. Za coiny nakupuješ zbraně v Army shopu, jídlo v Kamuflantu a Bertíkovi, pizzu v Pizzerii a sporťáky v Autosalonu. Do budov a aut se dostaneš modrým akčním tlačítkem. Do Úkrytu za tebou nepřátelé nemůžou. Každá 5. vlna má bosse s duhovým coinem za 10! V popelnicích hledej náboje a lékárničky.</p>
 <p style="font-size:13px;opacity:.6">PC: WASD pohyb, myš rozhlížení, klik nebo F střelba, mezerník skok, E akce, Q zbraň, R nabít, T rychlost</p>
-<button id="go">Hrát</button></div>
+<p id="svi"></p>
+<button id="go">Hrát</button>
+<button id="rs">Smazat uložený postup</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -332,7 +336,7 @@ const SPC=[{n:'Porsche',c:0xc0c4cc,p:35,sp:20,k:290},{n:'Ferrari',c:0xd61a1a,p:4
 const PS=[104,109.5,115,120.5,126,131.5].map(x=>[x,12]);
 PS.forEach(([x,z])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.15,5),slM);m.rotation.x=-Math.PI/2;m.position.set(x-2.75,.04,z);S.add(m)});
 addDC(mkCar(0x27ae60),126,12,0,15);addDC(mkCar(0xe67e22),131.5,12,0,15);
-function buyCar(i){const c=SPC[i];let s=PS.find(([x,z])=>!DC.some(d=>Math.hypot(d.g.position.x-x,d.g.position.z-z)<2.6));if(!s){const[x,z]=freeSpot();s=[x,z]}const d=addDC(mkSport(c.c,c.n),s[0],s[1],0,c.sp,c.n,1);c.own=1;ban(c.n+' čeká na parkovišti naproti!',2400)}
+function buyCar(i,quiet){const c=SPC[i];let s=PS.find(([x,z])=>!DC.some(d=>Math.hypot(d.g.position.x-x,d.g.position.z-z)<2.6));if(!s){const[x,z]=freeSpot();s=[x,z]}const d=addDC(mkSport(c.c,c.n),s[0],s[1],0,c.sp,c.n,1);c.own=1;if(!quiet)ban(c.n+' čeká na parkovišti naproti!',2400)}
 function heal(n){hp=Math.min(100,hp+n);upd()}
 function ammoAll(){inv.forEach(s=>{if(s.r!==Infinity)s.r+=W[s.w].mag*2});upd()}
 const SHOP={pizza:[['Kousek pizzy','+25 zdraví',2,()=>heal(25)],['Celá pizza','+60 zdraví',4,()=>heal(60)],['Limonáda','+15 zdraví a 20 s rychlejší běh',2,()=>{heal(15);boostT=performance.now()+20000}]],
@@ -375,8 +379,13 @@ tb.onpointerdown=e=>{e.stopPropagation();doAct()};
 function toggleFast(){fast=!fast;$('sp').classList.toggle('on',fast);snd(fast?800:400,.1,'sine',.05)}
 function switchW(){if(inv.length>1){selW((ci+1)%inv.length);snd(600,.06,'sine',.04)}}
 $('sp').onpointerdown=e=>{e.stopPropagation();toggleFast()};$('sw').onpointerdown=e=>{e.stopPropagation();switchW()};jb.onpointerdown=e=>{e.stopPropagation();jumpQ=true};
+// ukládání postupu mezi hrami (coiny, zbraně, auta)
+const SVK='arena3d_save';let svSig='';
+function load(){try{return JSON.parse(localStorage.getItem(SVK))||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem(SVK,JSON.stringify({c:coins,w:inv.filter(s=>s.w>0).map(s=>s.w),k:SPC.map((c,i)=>c.own?i:-1).filter(i=>i>=0)}))}catch(e){}}
+function svInfo(){const v=load(),w=(v.w||[]).length,k=(v.k||[]).length;$('svi').textContent=v.c||w||k?'Uloženo: '+(v.c||0)+' coinů · zbraně: '+w+' · auta: '+k:'';$('rs').style.display=v.c||w||k?'':'none'}
 function upd(){const s=it();$('hpf').style.width=Math.max(0,hp)+'%';$('hpf').style.background=hp>40?'#4dff88':'#ff4d4d';$('w').textContent=wave;$('sc').textContent=score;$('cn').textContent=coins;
- if(!reloading)$('am').textContent=W[cw].n+' '+s.a+'/'+W[cw].mag+(s.r===Infinity?' · ∞':' · '+s.r);$('sw').style.display=inv.length>1&&!drv?'block':'none'}
+ if(!reloading)$('am').textContent=W[cw].n+' '+s.a+'/'+W[cw].mag+(s.r===Infinity?' · ∞':' · '+s.r);$('sw').style.display=inv.length>1&&!drv?'block':'none';if(playing){const g=coins+'|'+inv.length+'|'+SPC.filter(c=>c.own).length;if(g!==svSig){svSig=g;save()}}}
 function nextWave(){wave++;const bw=wave%5===0,n=Math.min(bw?2+wave:4+wave*2,30);for(let i=0;i<n;i++)spawn(false);if(bw)spawn(true);dropRandom(1+Math.floor(Math.random()*3));refillBins();ban(bw?'BOSS! Vlna '+wave:'Vlna '+wave,1600);if(bw)snd(70,.8,'sawtooth',.1);upd()}
 function reload(){const s=it(),w=W[cw];if(reloading||s.a>=w.mag)return;if(s.r<=0){$('am').textContent='BEZ NÁBOJŮ – hledej v koších';snd(120,.08);return}reloading=true;$('am').textContent='NABÍJÍM…';snd(300,.2,'sawtooth');const id=++rid;setTimeout(()=>{if(id!==rid)return;const n=Math.min(w.mag-s.a,s.r);s.a+=n;if(s.r!==Infinity)s.r-=n;reloading=false;upd()},w.rl)}
 const rc=new THREE.Raycaster();
@@ -395,12 +404,13 @@ function shoot(now){const s=it(),w=W[cw];if(reloading)return;if(s.a<=0){reload()
   fx(p,en,w.tr);if(w.boom)boom(p,w.boom,w.dmg,now);else if(en)hitE(en,w.dmg*(h.object.userData.head?2:1),now,!!h.object.userData.head,w.frz)}
  if(s.a===0)reload()}
 function hurt(n){hp-=n;dmo=.6;upd();if(hp<=0)over()}
-function over(){playing=false;fire=false;closeShop();if(drv){parkCar(drv);drv=null}try{if(score>best){best=score;localStorage.setItem('arena3d_best',best)}}catch(e){}
- $('ov').querySelector('h1').textContent='KONEC HRY';$('ov').querySelectorAll('p')[0].textContent='Skóre: '+score+' · Vlna: '+wave+' · Nejlepší: '+best;$('go').textContent='Znovu';$('ov').style.display='flex'}
+function over(){save();playing=false;fire=false;closeShop();if(drv){parkCar(drv);drv=null}try{if(score>best){best=score;localStorage.setItem('arena3d_best',best)}}catch(e){}
+ $('ov').querySelector('h1').textContent='KONEC HRY';$('ov').querySelectorAll('p')[0].textContent='Skóre: '+score+' · Vlna: '+wave+' · Nejlepší: '+best;$('go').textContent='Znovu';svInfo();$('ov').style.display='flex'}
 function reset(){E.forEach(e=>S.remove(e));E.length=0;PK.forEach(p=>S.remove(p.g));PK.length=0;CN.forEach(c=>S.remove(c.g));CN.length=0;
  if(drv){parkCar(drv);drv=null}for(let i=DC.length-1;i>=0;i--)if(DC[i].sport){S.remove(DC[i].g);Q.splice(Q.indexOf(DC[i].q),1);DC.splice(i,1)}SPC.forEach(c=>c.own=0);
- hp=100;coins=0;inv=[{w:0,a:W[0].mag,r:Infinity}];rid++;reloading=false;wave=0;score=0;pl={x:0,z:0,y:0};vy=0;onG=true;yaw=pitch=0;wait=.5;dmo=0;boostT=0;playing=true;act=null;closeShop();
+ const sv=load();hp=100;coins=sv.c||0;inv=[{w:0,a:W[0].mag,r:Infinity}];(sv.w||[]).forEach(w=>{if(W[w]&&!inv.some(s=>s.w===w))inv.push({w,a:W[w].mag,r:W[w].mag*3})});(sv.k||[]).forEach(i=>{if(SPC[i]&&!SPC[i].own)buyCar(i,1)});svSig='';rid++;reloading=false;wave=0;score=0;pl={x:0,z:0,y:0};vy=0;onG=true;yaw=pitch=0;wait=.5;dmo=0;boostT=0;playing=true;act=null;closeShop();
  $('bb').style.display='none';tb.style.display='none';tb.dataset.l='';gun.visible=true;fb.style.display=jb.style.display='';refillBins();selW(0);[[1,-7,4],[2,9,-5],[3,-4,-12]].forEach(([w,x,z])=>mkPick(w,x,z));upd()}
+$('rs').onclick=()=>{const b=$('rs');if(b.dataset.c){try{localStorage.removeItem(SVK)}catch(e){}b.dataset.c='';b.textContent='Smazat uložený postup';svInfo()}else{b.dataset.c=1;b.textContent='Opravdu smazat? Klikni znovu'}};svInfo();
 $('go').onclick=()=>{$('ov').style.display='none';snd(400,.1);reset()};
 // ovládání
 const lz=$('lz'),rz=$('rz'),kb=$('kb'),kn=$('kn');
