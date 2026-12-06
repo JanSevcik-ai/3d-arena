@@ -13,4 +13,5 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`.
 Každá změna ve větvi `main` je za 1–2 minuty online.
 
 ## Verze
+- **v2** (aktuální `index.html`) – skok, sprint 3×, dvakrát větší mapa s novou čtvrtí (Pizzerie, Úkryt, Army shop, Kamuflant, Bertík, Autosalon), coiny, inventář a 10 nových zbraní, řízení aut, boss každou 5. vlnu, poklady v popelnicích, minimapa.
 - `verze/honzik-v1.html` – původní hra, jak ji Honzík vytvořil na mobilu (beze změn). Hratelná na https://jansevcik-ai.github.io/3d-arena/verze/honzik-v1.html
