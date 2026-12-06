@@ -16,8 +16,10 @@ Každá změna ve větvi `main` je za 1–2 minuty online.
 - **v2** (aktuální `index.html`) – skok, sprint 3×, dvakrát větší mapa s novou čtvrtí (Pizzerie, Úkryt, Army shop, Kamuflant, Bertík, Autosalon), coiny, inventář a 10 nových zbraní, řízení aut, boss každou 5. vlnu, poklady v popelnicích, minimapa. Coiny, zbraně a koupená auta se ukládají mezi hrami (v prohlížeči daného zařízení).
 - `verze/honzik-v1.html` – původní hra, jak ji Honzík vytvořil na mobilu (beze změn). Hratelná na https://jansevcik-ai.github.io/3d-arena/verze/honzik-v1.html
 
-## Zkušební verze
-- `verze/test-realismus.html` – realistická grafika (textury Poly Haven CC0, odrazy oblohy, automatická kvalita). Srovnání: `verze/srovnani-realismus.jpg`. Textury jsou ve složce `assets/tex/`.
+## Grafika
+- **Hlavní hra** má realistickou grafiku: textury Poly Haven (CC0) ve složce `assets/tex/`, odrazy oblohy, 3D modely zbraní s rukama, tvarovaná auta, automatickou kvalitu (Auto / Nízká / Střední / Vysoká).
+- `verze/v2-jednoducha-grafika.html` – stejná hra s jednoduchou grafikou pro slabé telefony.
+- Srovnání: `verze/srovnani-realismus.jpg`, zbraně: `verze/zbrane-realismus.jpg`.
 
 ## Plán (zaparkováno)
 - **Multiplayer – fáze 1 „Město kamarádů“:** jméno hráče na začátku, kód místnosti, hráči se ve městě vidí (jmenovky, auta). Bez chatu. Technicky Firebase Realtime Database (bezplatný tarif).
