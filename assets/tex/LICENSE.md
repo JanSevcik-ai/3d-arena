@@ -13,6 +13,9 @@ Všechny soubory v této složce pocházejí z [Poly Haven](https://polyhaven.co
 | tiles_d | rectangular_facade_tiles | Charlotte Baglioni |
 | wall_* | concrete_block_wall | Charlotte Baglioni |
 | concrete_* | concrete | Rob Tuytel |
+| grass_* | leafy_grass | Charlotte Baglioni |
+| roof_* | clay_roof_tiles | Amal Kumar |
+| gravel_* | gravel_road | Amal Kumar |
 | sky.hdr | kloofendal_48d_partly_cloudy_puresky | Greg Zaal, Jarod Guest |
 
 Zmenšeno na 512–1024 px pro rychlé načítání na mobilu.

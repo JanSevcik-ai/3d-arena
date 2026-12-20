@@ -16,6 +16,15 @@ Každá změna ve větvi `main` je za 1–2 minuty online.
 - **v2** (aktuální `index.html`) – skok, sprint 3×, dvakrát větší mapa s novou čtvrtí (Pizzerie, Úkryt, Army shop, Kamuflant, Bertík, Autosalon), coiny, inventář a 10 nových zbraní, řízení aut, boss každou 5. vlnu, poklady v popelnicích, minimapa. Coiny, zbraně a koupená auta se ukládají mezi hrami (v prohlížeči daného zařízení).
 - `verze/honzik-v1.html` – původní hra, jak ji Honzík vytvořil na mobilu (beze změn). Hratelná na https://jansevcik-ai.github.io/3d-arena/verze/honzik-v1.html
 
+## Co ve hře je (v3)
+- **Mapa** 2× větší: na jihu park s rybníkem, člunem a dětským hřištěm, rodinné domy, benzinka a Motorohlík; na severu sídliště, stadion a nemocnice. Okružní silnice kolem města, posouvací minimapa, velká mapa (M).
+- **Lidé** mají vlasy a obličej, zdraví tě (klepnutí nebo akce PROMLUVIT). **Zvířata**: psi, kočky, králíci, kachny.
+- **Práce v pizzerii** (1 coin/min + spropitné), **rozvozové mise** (pizza, nákupy) s dodávkami.
+- **Motorohlík**: 4 motorky na prodej. **Auta**: sedan, hatchback, SUV, taxi, sporťáky; auta z provozu jdou ukrást.
+- **Banka**: vykradení přivolá policii, za její poražení +20 coinů. Auta v provozu hráče jen odhodí, život neberou.
+- **Army shop**: 18 zbraní. **Autorádio** se 3 vlastními písničkami (syntezátor).
+- **Obloha**: přechody barev, slunce, měsíc, hvězdy jen v noci, mraky.
+
 ## Grafika
 - **Hlavní hra** má realistickou grafiku: textury Poly Haven (CC0) ve složce `assets/tex/`, odrazy oblohy, 3D modely zbraní s rukama, tvarovaná auta, automatickou kvalitu (Auto / Nízká / Střední / Vysoká).
 - `verze/v2-jednoducha-grafika.html` – stejná hra s jednoduchou grafikou pro slabé telefony.
