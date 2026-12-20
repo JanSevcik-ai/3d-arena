@@ -33,6 +33,19 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #sp{left:14px;top:calc(env(safe-area-inset-top,0px) + 122px);padding:8px 12px;border-radius:14px;background:#0009;font-size:14px}
 #sp.on{background:#ffb02ee6;color:#2a1600}
 #rb{display:none;right:122px;bottom:calc(env(safe-area-inset-bottom,0px) + 124px);padding:10px 14px;border-radius:20px;background:#8e44adcc;font-size:14px}
+#tl{display:none;left:14px;top:calc(env(safe-area-inset-top,0px) + 168px);padding:8px 12px;border-radius:14px;background:#1f6fd1cc;font-size:14px}
+#tl.ring{animation:rng .5s infinite alternate}@keyframes rng{from{background:#1f6fd1cc;transform:rotate(-4deg)}to{background:#2ecc71;transform:rotate(4deg)}}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1s;z-index:9}
+#phg,#tel{position:fixed;inset:0;z-index:11;background:#0b0f1acc;display:none;align-items:center;justify-content:center;padding:10px}
+.pgb{background:#151c30;border:2px solid #fff3;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;max-height:96vh}
+.pgb h2{margin:0;font-size:20px}.pgb p{margin:0;font-size:14px;text-align:center;max-width:280px;min-height:2.6em}
+#phc{position:static;inset:auto;width:min(250px,calc((96dvh - 170px)*.625));height:auto;touch-action:none;border-radius:20px}
+#phx,#telx{padding:10px 16px;border:0;border-radius:10px;background:#3a4260;color:#fff;font-weight:800;font-size:15px}
+.tph{width:min(320px,92vw);height:min(600px,88vh);background:#111;border:8px solid #2b2f36;border-radius:36px;display:flex;flex-direction:column;padding:14px;gap:10px;box-shadow:0 10px 30px #000a}
+#tsc{flex:1;overflow:auto;background:linear-gradient(#1d2b4a,#0e1424);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.tbar{font-size:13px;opacity:.8;text-align:center}.tcall{background:#fff;color:#111;border-radius:14px;padding:12px}.tcall b{display:block;font-size:17px}.tcall p{margin:6px 0 10px;font-size:15px}
+.tcall button{padding:10px 14px;border:0;border-radius:10px;font-weight:800;font-size:15px;margin-right:8px;background:#c0392b;color:#fff}.tcall button.ok{background:#27ae60}
+.tmis{background:#ffffff1a;border-radius:12px;padding:10px;font-weight:700}.tmsgs p{margin:0 0 6px;padding:8px 10px;background:#ffffff14;border-radius:10px;font-size:14px}
 #sw{display:none;right:122px;bottom:calc(env(safe-area-inset-bottom,0px) + 124px);padding:10px 14px;border-radius:20px;background:#444c66cc;font-size:14px}
 #nav{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 40px);display:none;align-items:center;gap:8px;background:#000a;border:2px solid #ffd84d;border-radius:20px;padding:6px 14px;font-weight:800;font-size:15px;white-space:nowrap}
 #nava{display:inline-block;color:#ffd84d;font-size:18px;line-height:1}
@@ -85,13 +98,16 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="vg"></div><div id="dm"></div><div id="lz"></div><div id="rz"></div>
 <div id="kb"><div id="kn"></div></div>
 <button id="tb">AKCE</button><button id="fb">PAL</button>
-<button id="jb" class="hb">SKOK</button><button id="sp" class="hb">RYCHLOST 3×</button><button id="sw" class="hb">ZBRAŇ ⟳</button><button id="rb" class="hb">RÁDIO 1</button>
+<button id="jb" class="hb">SKOK</button><button id="sp" class="hb">RYCHLOST 3×</button><button id="sw" class="hb">ZBRAŇ ⟳</button><button id="rb" class="hb">RÁDIO 1</button><button id="tl" class="hb">TELEFON</button>
 <div id="map"><div class="mb"><header><h2>Mapa města</h2><button id="mapX">Zavřít (M)</button></header><canvas id="bm"></canvas>
 <div id="navs"></div>
 <p class="lg">Klepni na budovu nebo tlačítko a šipka nahoře tě dovede.<br><i style="background:#fff"></i>ty<i style="background:#ff3b3b"></i>nepřátelé<i style="background:#ff4dd2"></i>boss<i style="background:#ffd84d"></i>coiny<i style="background:#7fd3ff"></i>auta<i style="background:#c77dff"></i>zbraně</p></div></div>
+<div id="fade"></div>
+<div id="phg"><div class="pgb"><h2>Oprava telefonu</h2><p id="pht"></p><canvas id="phc" width="300" height="480"></canvas><button id="phx">Zavřít</button></div></div>
+<div id="tel"><div class="tph"><div id="tsc"></div><button id="telx">Zavřít telefon</button></div></div>
 <div id="shop"><div class="sb"><header><h2 id="shT">Obchod</h2><div id="co2"></div></header><div id="shL"></div><button id="shX">Zavřít</button></div></div>
 <div id="ov"><h1>ARENA 3D</h1>
-<p>Levý palec: pohyb. Pravý palec: rozhlížení. PAL střílí, SKOK skáče (přeskočíš auto i popelnici), RYCHLOST 3× zapne sprint. Z každého nepřítele spadne coin. Za coiny nakupuješ zbraně v Army shopu, jídlo v Kamuflantu a Bertíkovi, pizzu v Pizzerii a sporťáky v Autosalonu. Do budov a aut se dostaneš modrým akčním tlačítkem. Do Úkrytu za tebou nepřátelé nemůžou. Každá 5. vlna má bosse s duhovým coinem za 10! V popelnicích hledej náboje a lékárničky. Lidé tě pozdraví, když na ně klepneš. V Pizzerii můžeš pracovat (1 coin za minutu) a s dodávkou rozvážet pizzu a nákupy. V Motorohlíku kup motorku. A kdo se odváží, může vykrást banku – ale pozor na policii!</p>
+<p>Levý palec: pohyb. Pravý palec: rozhlížení. PAL střílí, SKOK skáče (přeskočíš auto i popelnici), RYCHLOST 3× zapne sprint. Z každého nepřítele spadne coin. Za coiny nakupuješ zbraně v Army shopu, jídlo v Kamuflantu a Bertíkovi, pizzu v Pizzerii a sporťáky v Autosalonu. Do budov a aut se dostaneš modrým akčním tlačítkem. Do Úkrytu za tebou nepřátelé nemůžou. Každá 5. vlna má bosse s duhovým coinem za 10! V popelnicích hledej náboje a lékárničky. Lidé tě pozdraví, když na ně klepneš. V Pizzerii můžeš pracovat (1 coin za minutu) a s dodávkou rozvážet pizzu a nákupy. V Motorohlíku kup motorku. A kdo se odváží, může vykrást banku – policie tě pak honí po celé mapě! V Telefonech opravíš telefon a koupíš mobil, přes který ti volají šéfové s prací. Ve svém domě se vyspíš, osprchuješ a posiluješ.</p>
 <p style="font-size:13px;opacity:.6">PC: WASD pohyb, myš rozhlížení, klik nebo F střelba, mezerník skok, E akce, Q zbraň, R nabít, T rychlost, M mapa, N rádio v autě</p>
 <p id="svi"></p>
 <button id="go" disabled>Načítám grafiku…</button>
@@ -440,7 +456,7 @@ const binLidG=mergeG([bxG(.82,.06,.76,0,.03,.38),bxG(.22,.04,.04,0,.07,.74)]);
  sPut(BIN_BODY,T.body,x,0,z,ry,{occ:true});sPut(BIN_WH,CTY,x,0,z,ry);const lb=new THREE.PlaneGeometry(.34,.34);lb.translate(0,.62,.33);sPut(lb,T.lab,x,0,z,ry,{cast:false});
  const pv=new THREE.Group();pv.position.set(0,1.02,-.38);const l=new THREE.Mesh(binLidG,T.body);pv.add(l);g.add(pv);Q.push([x,z,.45,.4,1.05]);BN.push({x,z,lid:pv,loot:null,lt:0,ry})});
 function refillBins(){BN.forEach(b=>{const r=Math.random();b.loot=r<.45?'ammo':r<.8?'med':'none'})}
-function search(b){const fin=inv.some(s=>s.r!==Infinity);if(b.loot==='ammo'&&fin){ammoAll();ban('+ NÁBOJE',1000)}else if(b.loot==='med'||(b.loot==='ammo'&&hp<100)){heal(35);ban('+ LÉKÁRNIČKA',1000)}else if(b.loot==='ammo'){coins++;ban('Našel jsi coin!',1000)}else ban('Koš je prázdný',900);const it_=b.loot==='med'||(b.loot==='ammo'&&hp<100&&!fin)?cvs(64,64,g=>{g.fillStyle='#f4f4f4';g.fillRect(0,0,64,64);g.fillStyle='#d61f2a';g.fillRect(24,8,16,48);g.fillRect(8,24,48,16)}):b.loot==='ammo'?cvs(64,64,g=>{g.fillStyle='#4d5a3a';g.fillRect(0,0,64,64);g.fillStyle='#d4a437';for(let k=0;k<4;k++)g.fillRect(8+k*13,14,8,36)}):null;if(it_){const m=new THREE.Mesh(new THREE.BoxGeometry(.35,.25,.25),new THREE.MeshLambertMaterial({map:it_,transparent:true}));m.position.set(b.x,1.1,b.z);m.userData={t:1.4,rise:1};S.add(m);FX.push(m)}
+function search(b){const fin=inv.some(s=>s.r!==Infinity);if(b.loot==='ammo'&&fin){ammoAll();ban('+ NÁBOJE',1000)}else if(b.loot==='med'||(b.loot==='ammo'&&hp<MH())){heal(35);ban('+ LÉKÁRNIČKA',1000)}else if(b.loot==='ammo'){coins++;ban('Našel jsi coin!',1000)}else ban('Koš je prázdný',900);const it_=b.loot==='med'||(b.loot==='ammo'&&hp<100&&!fin)?cvs(64,64,g=>{g.fillStyle='#f4f4f4';g.fillRect(0,0,64,64);g.fillStyle='#d61f2a';g.fillRect(24,8,16,48);g.fillRect(8,24,48,16)}):b.loot==='ammo'?cvs(64,64,g=>{g.fillStyle='#4d5a3a';g.fillRect(0,0,64,64);g.fillStyle='#d4a437';for(let k=0;k<4;k++)g.fillRect(8+k*13,14,8,36)}):null;if(it_){const m=new THREE.Mesh(new THREE.BoxGeometry(.35,.25,.25),new THREE.MeshLambertMaterial({map:it_,transparent:true}));m.position.set(b.x,1.1,b.z);m.userData={t:1.4,rise:1};S.add(m);FX.push(m)}
  b.loot=null;b.lt=1.4;snd(520,.12,'triangle',.05);upd()}
 const LP=[];const lpM=new THREE.MeshLambertMaterial({color:0x3a3f47}),lhM=new THREE.MeshLambertMaterial({color:0xfff4d0,emissive:0xffe9a8,emissiveIntensity:.8}),lpG=new THREE.CylinderGeometry(.07,.09,5.5,8),laG=new THREE.BoxGeometry(1.4,.08,.08),lhG=new THREE.BoxGeometry(.5,.12,.25);
 function lamp(x,z,rot,y0){y0=y0==null?.12:y0;_o3.position.set(x,y0,z);_o3.rotation.set(0,rot,0);_o3.scale.set(1,1,1);_o3.updateMatrix();const M=_o3.matrix;sAdd(lpG.clone().translate(0,2.75,0).applyMatrix4(M),lpM);sAdd(laG.clone().translate(.7,5.5,0).applyMatrix4(M),lpM);sAdd(lhG.clone().translate(1.35,5.42,0).applyMatrix4(M),lhM);LP.push([x+1.35*Math.cos(rot),z-1.35*Math.sin(rot)])}
@@ -511,6 +527,9 @@ function dispTex(k){return cvs(256,128,g=>{const gr=g.createLinearGradient(0,0,0
  else if(k==='army'){g.fillStyle='#3d4a2a';g.fillRect(0,84,256,44);g.fillStyle='#1b1d20';[[20,40,120],[30,64,150],[150,36,90],[140,60,100]].forEach(([x,y,w])=>{g.fillRect(x,y,w,10);g.fillRect(x+w*.3,y+10,10,18)})}
  else if(k==='market'){const cs=['#e74c3c','#f1c40f','#2ecc71','#ecf0f1','#3498db','#e67e22'];for(let r=0;r<2;r++)for(let i=0;i<12;i++){g.fillStyle=cs[(i+r*3)%6];g.fillRect(8+i*20,56+r*34,15,28)}g.fillStyle='#8a5a2b';g.fillRect(0,118,256,10)}
  else if(k==='moto'){g.strokeStyle='#111';g.lineWidth=7;[[60],[190]].forEach(([x])=>{g.beginPath();g.arc(x-26,98,16,0,7);g.stroke();g.beginPath();g.arc(x+26,98,16,0,7);g.stroke();g.fillStyle='#d35400';g.fillRect(x-22,72,44,14)})}
+ else if(k==='phone'){for(let i=0;i<5;i++){g.fillStyle='#111';g.fillRect(18+i*46,40,30,56);g.fillStyle=['#7fd3ff','#9be22d','#ff8c42','#c77dff','#ffd84d'][i];g.fillRect(21+i*46,45,24,44)}}
+ else if(k==='flower'){for(let i=0;i<14;i++){g.fillStyle=['#e74c3c','#f1c40f','#ff6fa8','#9b59b6','#ffffff'][i%5];g.beginPath();g.arc(14+i*17,70+(i%3)*14,9,0,7);g.fill()}g.fillStyle='#2e7d32';g.fillRect(0,104,256,24)}
+ else if(k==='home'){g.fillStyle='rgba(240,225,200,.8)';g.fillRect(0,0,60,128);g.fillRect(196,0,60,128);g.fillStyle='#2e8b57';g.beginPath();g.arc(128,100,26,0,7);g.fill();g.fillStyle='#b0623a';g.fillRect(112,104,32,24)}
  else if(k==='safe'){g.fillStyle='#b59f73';for(let i=0;i<6;i++)g.fillRect(10+i*40,96,36,20)}
  g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.moveTo(0,0);g.lineTo(120,0);g.lineTo(0,90);g.fill();g.strokeStyle='#2b2d30';g.lineWidth=8;g.strokeRect(0,0,256,128);g.fillRect?g.fillRect(126,0,4,128):0})}
 function box(w,h,d,m,x,y,z,o,uv){const g0=new THREE.BoxGeometry(w,h,d);if(uv)uvS(g0,Math.max(w,d)/3,h/3);g0.translate(x,y,z);sAdd(g0,m,{occ:o!==false})}
@@ -520,10 +539,10 @@ function mkHall(o){const hx=o.w/2,hz=o.d/2,h=o.h||4.6,nz=o.nz,x=o.x,z=o.z,zf=z+n
  box(o.w,h,.3,wl,x,h/2,zb,undefined,1);box(.3,h,o.d,wl,x-hx,h/2,z,undefined,1);box(.3,h,o.d,wl,x+hx,h/2,z,undefined,1);
  const sl=hx-1.2;box(sl,h,.3,fw,x-1.2-sl/2,h/2,zf,undefined,1);box(sl,h,.3,fw,x+1.2+sl/2,h/2,zf,undefined,1);box(2.4,h-2.6,.3,wl,x,2.6+(h-2.6)/2,zf,undefined,1);
  if(!o.glass){const aw=new THREE.Mesh(new THREE.BoxGeometry(3.4,.08,1.3),new THREE.MeshLambertMaterial({map:stripeTex(o.sbg||'#4b5d2e',3)}));aw.position.set(x,2.98,zf+nz*.62);aw.rotation.x=nz*.32;S.add(aw)}
- sBox(o.w+.12,.4,o.d+.12,M_PL,x,.2,z);[-1,1].forEach(s=>sBox(.16,2.75,.42,M_BM,x+s*1.24,1.375,zf));sBox(2.64,.16,.42,M_BM,x,2.68,zf);
+ [-1,1].forEach(s=>{sBox(o.w+.5,.4,.12,M_PL,x,.2,z+s*(hz+.21));sBox(.12,.4,o.d+.3,M_PL,x+s*(hx+.21),.2,z)});[-1,1].forEach(s=>sBox(.16,2.75,.42,M_BM,x+s*1.24,1.375,zf));sBox(2.64,.16,.42,M_BM,x,2.68,zf);
  box(2.3,2.6,.12,new THREE.MeshLambertMaterial({color:o.door||0x6b4a2e}),x,1.3,zf);
  box(o.w+.6,.35,o.d+.6,rf,x,h+.17,z);
- const fl2=new THREE.Mesh(new THREE.PlaneGeometry(o.w-.3,o.d-.3),new THREE.MeshLambertMaterial({map:tileTex(o.f1||'#d8d2c4',o.f2||'#b9b2a3',Math.max(o.w,o.d)/4)}));fl2.rotation.x=-Math.PI/2;fl2.position.set(x,.03,z);S.add(fl2);
+ const flt=o.kind==='home'?(()=>{const t=cvs(256,256,g=>{for(let r=0;r<8;r++){let x0=-(r%3)*40;while(x0<256){const w=90+Math.random()*60;g.fillStyle=['#a8744a','#9b6a42','#b17d52','#8f5f3a'][Math.random()*4|0];g.fillRect(x0,r*32,w,32);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x0,r*32,2,32);g.fillRect(x0,r*32+31,w,1);x0+=w}}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(o.w/4,o.d/4);return t})():tileTex(o.f1||'#d8d2c4',o.f2||'#b9b2a3',Math.max(o.w,o.d)/4);const fl2=new THREE.Mesh(new THREE.PlaneGeometry(o.w-.3,o.d-.3),new THREE.MeshLambertMaterial({map:flt,roughness:.6}));fl2.rotation.x=-Math.PI/2;fl2.position.set(x,.05,z);S.add(fl2);fl2.castShadow=false;
  const st=o.kind==='market'&&o.n==='Kamuflant'?camoTex():signTex(o.sign,o.sbg,o.sfg),sm=new THREE.MeshLambertMaterial({map:st,emissive:0xffffff,emissiveMap:st,emissiveIntensity:.35});SM.push(sm);
  const sg=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(o.w-1,9),2.2),sm);sg.position.set(x,h-1.15,zf+nz*.17);sg.rotation.y=nz>0?0:Math.PI;S.add(sg);
  const lt=new THREE.Mesh(new THREE.BoxGeometry(.8,.15,.3),new THREE.MeshBasicMaterial({color:0xfff0b0}));lt.position.set(x,2.75,zf+nz*.25);S.add(lt);
@@ -542,6 +561,21 @@ function mkHall(o){const hx=o.w/2,hz=o.d/2,h=o.h||4.6,nz=o.nz,x=o.x,z=o.z,zf=z+n
   bx(.9,1.8,.9,crateM,-(hx-1.3),.9,hz-1.5,1.8);bx(.9,.9,.9,crateM,hx-1.3,.45,hz-1.5,.9);plaq(camoTex('ARMY SHOP'),0,3.3,-(hz-.17),5,1.25)}
  if(o.kind==='market'){cnt(0,-(hz-2.4),0xdedede);const sm2=new THREE.MeshLambertMaterial({map:prodTex()}),Ls=hx-3.6;[-1,1].forEach(s=>[1.6,-1.2].forEach(v=>bx(Ls,2,.8,sm2,s*(1.9+Ls/2),1,v,9)));
   const cm=new THREE.MeshLambertMaterial({map:colaTex(),emissive:0xffffff,emissiveMap:colaTex(),emissiveIntensity:.25});[0,1.25,2.5].forEach(dv=>bx(1.2,2.1,.8,cm,hx-.8,1.05,-(hz-1.4)+dv,9))}
+ const P3=(u,y,v)=>{const[a,b]=pt(u,v);return[a,y,b]};
+ if(o.kind==='phone'){cnt(0,-(hz-2.2),0x2b2f36);const scr=new THREE.MeshBasicMaterial({color:0x7fd3ff}),bd=new THREE.MeshLambertMaterial({color:0x1b1d22,metalness:.5,roughness:.3}),sh=new THREE.MeshLambertMaterial({color:0xe9edf2});[-1,1].forEach(s=>{bx(.3,1.7,o.d-2.6,sh,s*(hx-.3),.85,0,9);for(let i=0;i<3;i++)for(let j=0;j<4;j++){const[a,b]=pt(s*(hx-.47),-1.8+j*1.2);sBox(.04,.34,.18,bd,a,.9+i*.42,b);sBox(.046,.28,.14,scr,a-s*.004,.9+i*.42,b,0,{cast:false})}});plaq(signTex('OPRAVA TELEFONŮ','#1f6fd1','#ffffff'),0,3.2,-(hz-.17),5,1.2)}
+ if(o.kind==='flower'){cnt(0,-(hz-2.2),0x6b4a2e);const cs=[0xe74c3c,0xf1c40f,0xff6fa8,0x9b59b6,0xffffff,0xff8c42],vm=new THREE.MeshLambertMaterial({color:0x8a8f96}),sm3=new THREE.MeshLambertMaterial({color:0x3f7e3a});[-1,1].forEach(s=>{for(let j=0;j<4;j++){const[a,b]=pt(s*(hx-.7),-2.1+j*1.4);sCyl(.25,.2,.45,vm,a,.23,b,null,10);for(let k=0;k<7;k++){const an=k/7*6.28,r_=.13;sCyl(.012,.012,.5,sm3,a+Math.cos(an)*r_,.65,b+Math.sin(an)*r_,null,4);sPut(new THREE.SphereGeometry(.075,6,5),new THREE.MeshLambertMaterial({color:cs[(j+k+(s>0?2:0))%6]}),a+Math.cos(an)*r_,.93,b+Math.sin(an)*r_)}}});plaq(signTex('KVĚTINÁŘSTVÍ','#c2185b','#ffffff'),0,3.2,-(hz-.17),5,1.2)}
+ if(o.kind==='home'){const wdM=new THREE.MeshLambertMaterial({color:0x8a5a34,roughness:.6}),whM=new THREE.MeshLambertMaterial({color:0xf2f2f2,roughness:.7}),blM=new THREE.MeshLambertMaterial({color:0x2d6cdf,roughness:.8}),grM=new THREE.MeshLambertMaterial({color:0x3f7e3a,roughness:1}),potM=new THREE.MeshLambertMaterial({color:0xb0623a,roughness:.8}),dkM=new THREE.MeshLambertMaterial({color:0x26292e,roughness:.5,metalness:.4}),rugM=new THREE.MeshLambertMaterial({color:0xa33a3a,roughness:1});
+  const bu=-(hx-1.3),bv=-(hz-1.6);bx(1.9,.35,2.4,wdM,bu,.18,bv,.6);bx(1.8,.16,2.3,whM,bu,.44,bv);bx(1.84,.07,1.5,blM,bu,.55,bv+.4);bx(1.3,.12,.42,whM,bu,.58,-(hz-.6));bx(1.9,.9,.08,wdM,bu,.6,-(hz-.25));
+  bx(.5,.55,.45,wdM,bu+1.35,.28,-(hz-.55),.55);sCyl(.05,.07,.28,dkM,...P3(bu+1.35,.7,-(hz-.55)),null,8);sCyl(.12,.17,.2,M_GLW,...P3(bu+1.35,.92,-(hz-.55)),{cast:false},10);H.bed=pt(bu+1.6,bv+.7);
+  const su=hx-1,sv=-(hz-1);bx(1.5,.1,1.5,whM,su,.05,sv);bx(.05,2.1,1.5,glassM,su-.75,1.1,sv,9);bx(.75,2.1,.05,glassM,su-.38,1.1,sv+.75,9);sCyl(.02,.02,2.2,dkM,...P3(su+.6,1.1,sv-.6),null,6);sCyl(.13,.13,.04,dkM,...P3(su,2.25,sv),null,12);H.shower=pt(su,sv);
+  bx(.6,.85,.45,whM,su-2,.43,-(hz-.3),.85);plaq(signTex('','#cfe6f5','#cfe6f5'),su-2,1.6,-(hz-.17),.6,.8);
+  const gu=hx-2.2,gv=hz-3.4;bx(.45,.45,1.3,dkM,gu,.23,gv,.5);{const bar=new THREE.CylinderGeometry(.02,.02,1.7,6);bar.rotateZ(Math.PI/2);sPut(bar,dkM,...P3(gu,1.0,gv-.35));[-1,1].forEach(s=>{const pl_=new THREE.CylinderGeometry(.18,.18,.06,14);pl_.rotateZ(Math.PI/2);sPut(pl_,dkM,...P3(gu+s*.7,1.0,gv-.35))})}
+  bx(1.2,.55,.4,dkM,hx-.5,.28,gv+1.4,.55);for(let k=0;k<4;k++){const db=new THREE.CylinderGeometry(.05,.05,.32,8);db.rotateX(Math.PI/2);sPut(db,dkM,...P3(hx-.5,.62,gv+1.0+k*.27))}flat(1.6,2.4,rugM,...pt(gu,gv).flatMap((q,i)=>i?[q]:[q]),.035);H.gym=pt(gu-.9,gv);
+  const lu=-(hx-3.2),lv=hz-3.6;bx(.9,.45,2.4,blM,lu,.23,lv,.6);bx(.25,.55,2.4,blM,lu+.42,.7,lv);bx(.7,.4,1.1,wdM,lu-1.2,.2,lv,.45);bx(.08,.75,1.3,dkM,-(hx-.2),1.5,lv);
+  {const tv=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.66),new THREE.MeshBasicMaterial({map:cvs(256,140,g=>{const gr=g.createLinearGradient(0,0,256,140);gr.addColorStop(0,'#1f4fd1');gr.addColorStop(1,'#8e44ad');g.fillStyle=gr;g.fillRect(0,0,256,140);g.fillStyle='#fff';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('ARENA TV',128,64);g.font='bold 18px sans-serif';g.fillText('zprávy · sport · počasí',128,100)})}));const[a,b]=pt(-(hx-.25),lv);tv.position.set(a,1.5,b);tv.rotation.y=Math.PI/2;S.add(tv)}
+  {const r=new THREE.PlaneGeometry(2.6,3);r.rotateX(-Math.PI/2);const[a,b]=pt(lu-1.1,lv);r.translate(a,.035,b);sAdd(r,rugM,{cast:false})}
+  [[-(hx-.5),hz-.6],[hx-.5,hz-.6],[-(hx-.5),.3],[-2,-(hz-.5)]].forEach(([u,v])=>{sCyl(.22,.17,.4,potM,...P3(u,.2,v),null,10);[[0,.65,0,.25],[.12,.85,.05,.18],[-.1,.8,-.08,.2]].forEach(([du,y,dv,r])=>sPut(new THREE.SphereGeometry(r,7,6),grM,...P3(u+du,y,v+dv)))});
+  plaq(cvs(256,160,g=>{g.fillStyle='#fff';g.fillRect(0,0,256,160);g.fillStyle='#87ceeb';g.fillRect(12,12,232,100);g.fillStyle='#2e8b57';g.beginPath();g.moveTo(12,112);g.lineTo(90,50);g.lineTo(150,112);g.fill();g.fillStyle='#f1c40f';g.beginPath();g.arc(200,45,20,0,7);g.fill();g.fillStyle='#333';g.font='bold 20px sans-serif';g.textAlign='center';g.fillText('Domov',128,145)}),0,2.2,-(hz-.17),1.6,1)}
  if(o.kind==='moto'){cnt(-(hx-2.4),hz-2.4,0x222222);const pd=new THREE.MeshLambertMaterial({color:0xcfd3da});MOT.forEach((c,i)=>{const[a,b]=pt(-4.5+i*3,-(hz-2.2)),g=mkMoto(c.c,c.n);g.position.set(a,.1,b);face(g);sCyl(1.2,1.2,.1,pd,a,.05,b,null,24);Q.push([a,b,.45,1.05,1.2]);occ.push(...g.children.filter(m=>m.isMesh))});plaq(signTex('MOTOROHLÍK','#d35400','#ffffff'),0,3.4,-(hz-.17),6,1.4)}
  if(o.kind==='cars'){cnt(-(hx-2.6),hz-2.6,0x222222);const pd=new THREE.MeshLambertMaterial({color:0xcfd3da});SPC.forEach((c,i)=>{const u=-9.6+i*4.8,v=-(hz-2.9),[a,b]=pt(u,v);const g=mkSport(c.c,c.n);g.position.set(a,.1,b);face(g);const pdm=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,.1,24),pd);pdm.position.set(a,.05,b);S.add(pdm);Q.push([a,b,1,2.2,1.5]);occ.push(...g.children.filter(m=>m.isMesh))})}
  if(o.kind==='safe'){const bd=new THREE.MeshLambertMaterial({color:0x4f5a3e});[-1,1].forEach(s=>{bx(1.1,.5,2.6,bd,s*(hx-.9),.45,-1,.7);bx(1.1,.12,2.6,bd,s*(hx-.9),1.6,-1)});bx(.9,.9,.9,crateM,0,.45,-(hz-.8),.9);plaq(signTex('BEZPEČÍ','#1e7d3a','#ffffff'),0,3,-(hz-.17),3.4,.85);
@@ -555,6 +589,9 @@ const SPC=[{n:'Porsche',c:0xc0c4cc,p:35,sp:20,k:290},{n:'Ferrari',c:0xd61a1a,p:4
  {n:'Bertík',kind:'market',x:120,z:-34,w:22,d:12,nz:1,col:0xe8e3d8,sign:'BERTÍK',sbg:'#f39c12',sfg:'#2c1a00',door:0x9fd6ff,f1:'#f3efe6',f2:'#e2dccf'},
  {n:'Autosalon',kind:'cars',x:120,z:-13,w:24,d:10,nz:1,col:0xf2f2f2,glass:1,sign:'AUTOSALON',sbg:'#111111',sfg:'#e8e8e8',door:0x9fd6ff,f1:'#f4f4f4',f2:'#e4e4e4'},
  {n:'Úkryt',kind:'safe',safe:1,x:64,z:16,w:10,d:8,nz:-1,col:0x6d6f6a,sign:'ÚKRYT',sbg:'#1e5a32',sfg:'#ffffff',door:0x3b4a3b,f1:'#5c5e5a',f2:'#666864'},
+ {n:'Telefony',kind:'phone',x:113,z:-88,w:12,d:8,nz:-1,col:0xdfe6ee,sign:'TELEFONY',sbg:'#1f6fd1',sfg:'#ffffff',f1:'#eef2f6',f2:'#d9e0e8'},
+ {n:'Květinářství',kind:'flower',x:131,z:-88,w:12,d:8,nz:-1,col:0xf3e6ea,sign:'KVĚTINÁŘSTVÍ',sbg:'#c2185b',sfg:'#ffffff',f1:'#f6eef0',f2:'#e6d8dc'},
+ {n:'Můj dům',kind:'home',safe:1,x:19,z:84,w:16,d:12,nz:-1,col:0xf3e3c8,sign:'MŮJ DŮM',sbg:'#2e8b57',sfg:'#ffffff',door:0x6b4a2e,f1:'#c9a27a',f2:'#b8916a'},
  {n:'Motorohlík',kind:'moto',x:134,z:76,w:14,d:12,nz:-1,col:0xf0e6d2,glass:1,sign:'MOTOROHLÍK',sbg:'#d35400',sfg:'#ffffff',door:0x9fd6ff,f1:'#efefef',f2:'#d9d9d9'}].forEach(mkHall);
 // parkoviště naproti autosalonu
 const PS=[104,109.5,115,120.5,126,131.5].map(x=>[x,12]);
@@ -562,13 +599,15 @@ PS.forEach(([x,z])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.15,5),slM);
 addDC(mkCar(0x27ae60),126,12,0,15);addDC(mkCar(0xe67e22),131.5,12,0,15);
 function buyCar(i,quiet){const c=SPC[i];let s=PS.find(([x,z])=>!DC.some(d=>Math.hypot(d.g.position.x-x,d.g.position.z-z)<2.6));if(!s){const[x,z]=freeSpot();s=[x,z]}const d=addDC(mkSport(c.c,c.n),s[0],s[1],0,c.sp,c.n,1,{bought:1});c.own=1;if(!quiet)ban(c.n+' čeká na parkovišti naproti!',2400)}
 function buyMoto(i,quiet){const c=MOT[i];let s=MPS.find(([x,z])=>!DC.some(d=>Math.hypot(d.g.position.x-x,d.g.position.z-z)<1.4));if(!s)s=freeSpot();addDC(mkMoto(c.c,c.n),s[0],s[1],0,c.sp,c.n,0,{moto:1,L:1.05,W:.45,h:1.2,bought:1});c.own=1;if(!quiet)ban(c.n+' čeká před Motorohlíkem!',2400)}
-function heal(n){hp=Math.min(100,hp+n);upd()}
+function heal(n){hp=Math.min(MH(),hp+n);upd()}
 function ammoAll(){inv.forEach(s=>{if(s.r!==Infinity)s.r+=W[s.w].mag*2});upd()}
 const SHOP={pizza:[['Kousek pizzy','+25 zdraví',2,()=>heal(25)],['Celá pizza','+60 zdraví',4,()=>heal(60)],['Limonáda','+15 zdraví a 20 s rychlejší běh',2,()=>{heal(15);boostT=performance.now()+20000}]],
  market:[['Rohlík','+10 zdraví',1,()=>heal(10)],['Banán','+15 zdraví',1,()=>heal(15)],['Sendvič','+30 zdraví',2,()=>heal(30)],['Cola','+20 zdraví a 20 s turbo běh',2,()=>{heal(20);boostT=performance.now()+20000}],['Müsli tyčinka','+40 zdraví',3,()=>heal(40)]]};
 function shopItems(k){let r=[];
  if(k==='pizza')r.push(job?{n:'Ukončit směnu',d:'odpracováno '+fmtT(performance.now()-job.t0)+' · vyděláno '+job.paid+' ●',p:0,btn:'Ukončit',f:()=>{jobEnd();closeShop()}}:{n:'Pracovat v pizzerii',d:'1 coin za každou minutu, obsluhuj zákazníky, za 3 zákazníky spropitné',p:0,btn:'Začít',f:jobStart});
- if(k==='pizza'||k==='market')r.push(mis?{n:'Zrušit rozvoz',d:'mise: '+mis.item+' → '+mis.d.n,p:0,btn:'Zrušit',f:()=>{misCancel();closeShop()}}:{n:k==='pizza'?'Rozvoz pizzy (mise)':'Rozvoz nákupu (mise)',d:'Doruč zákazníkovi, odměna 3–8 ●, rychle = bonus, dodávkou +1',p:0,btn:'Vzít misi',f:()=>misStart(k)});
+ if(k==='phone'){if(!hasPhone)r.push({n:'Mobilní telefon',d:'zavolá ti šéf s prací · pípne a zavibruje',p:12,f:buyPhone});r.push({n:'Opravit telefon zákazníkovi',d:'prstem spoj přetržený červený drát · +3 ●',p:0,btn:'Opravit',f:phoneGame})}
+ if(k==='flower')r.push({n:'Kytice',d:'+10 zdraví a dobrá nálada',p:2,f:()=>heal(10)});
+ if(['pizza','market','flower','phone'].includes(k))r.push(mis?{n:'Zrušit rozvoz',d:'mise: '+mis.item+' → '+mis.d.n,p:0,btn:'Zrušit',f:()=>{misCancel();closeShop()}}:{n:{pizza:'Rozvoz pizzy (mise)',market:'Rozvoz nákupu (mise)',flower:'Rozvoz květin (mise)',phone:'Doruč telefon (mise)'}[k],d:'Doruč zákazníkovi, odměna 3–8 ●, rychle = bonus, dodávkou +1',p:0,btn:'Vzít misi',f:()=>misStart(k)});
  if(SHOP[k])r=r.concat(SHOP[k].map(([n,d,p,f])=>({n,d,p,f})));
  if(k==='army')r=r.concat(W.map((w,i)=>w.p?{n:w.n,d:'poškození '+w.dmg+(w.pel?' × '+w.pel+' broků':'')+' · zásobník '+w.mag+(w.boom?' · výbuch':'')+(w.frz?' · zmrazí nepřítele':''),p:w.p,own:inv.some(s=>s.w===i),f:()=>addWeapon(i)}:null).filter(Boolean).concat([{n:'Krabice nábojů',d:'+2 zásobníky do všech zbraní',p:3,f:ammoAll}]));
  if(k==='cars')r=SPC.map((c,i)=>({n:c.n,d:'sporťák, až '+c.k+' km/h',p:c.p,own:c.own,f:()=>buyCar(i)}));
@@ -598,7 +637,7 @@ function findAct(){const pb=hallAt(pl.x,pl.z),dd=(a,b)=>Math.hypot(a-pl.x,b-pl.z
  if(mis&&dd(mis.d.x,mis.d.z)<(drv?5:2.8))return{t:'give',l:'PŘEDAT: '+mis.item};
  if(drv)return{t:'exit',l:'VYSTOUPIT'};
  if(job&&job.cust&&pb===0&&dd(...HL[0].K)<3.4)return{t:'serve',l:'OBSLOUŽIT ZÁKAZNÍKA'};
- if(pb>=0){const H=HL[pb];if(dd(...H.in)<2.3)return{t:'out',H,l:'VYJÍT VEN'};if(H.K&&dd(...H.K)<3)return{t:'shop',H,l:'NAKUPOVAT'}}
+ if(pb>=0){const H=HL[pb];if(dd(...H.in)<2.3)return{t:'out',H,l:'VYJÍT VEN'};if(H.kind==='home'){if(dd(...H.bed)<2)return{t:'sleep',l:'SPÁT'};if(dd(...H.shower)<1.9)return{t:'shower',l:showerOn?'VYPNOUT SPRCHU':'ZAPNOUT SPRCHU'};if(!gym&&dd(...H.gym)<2.2)return{t:'gym',l:'POSILOVAT'}}if(H.K&&dd(...H.K)<3)return{t:'shop',H,l:'NAKUPOVAT'}}
  else for(const H of HL)if(dd(...H.out)<2.4)return{t:'in',H,l:'VSTOUPIT: '+H.n.toUpperCase()};
  let bp=null,bd=2.4;for(const p of PK){const d=dd(p.x,p.z);if(d<bd){bd=d;bp=p}}if(bp)return{t:'pick',p:bp,l:'VZÍT: '+W[bp.w].n};
  for(const b of BN)if(b.loot&&dd(b.x,b.z)<1.9)return{t:'bin',b,l:'PROHLEDAT KOŠ'};
@@ -610,7 +649,7 @@ function findAct(){const pb=hallAt(pl.x,pl.z),dd=(a,b)=>Math.hypot(a-pl.x,b-pl.z
 function doAct(){if(!playing||menu||!act)return;const a=act,H=a.H;
  if(a.t==='in'){pl.x=H.in[0];pl.z=H.in[1];pl.y=0;yaw=H.nz>0?0:Math.PI;pitch=0;snd(330,.15,'sine')}
  else if(a.t==='out'){pl.x=H.out[0];pl.z=H.out[1];pl.y=0;yaw=H.nz>0?Math.PI:0;pitch=0;snd(330,.15,'sine')}
- else if(a.t==='shop')openShop(H);else if(a.t==='pick')take(a.p);else if(a.t==='bin')search(a.b);else if(a.t==='car')enterCar(a.c);else if(a.t==='exit')exitCar();else if(a.t==='give')misDone();else if(a.t==='serve')serve();else if(a.t==='talk')talkTo(a.g);else if(a.t==='rob')robStart();else if(a.t==='steal')steal(a.c);act=null}
+ else if(a.t==='shop')openShop(H);else if(a.t==='pick')take(a.p);else if(a.t==='bin')search(a.b);else if(a.t==='car')enterCar(a.c);else if(a.t==='exit')exitCar();else if(a.t==='give')misDone();else if(a.t==='serve')serve();else if(a.t==='talk')talkTo(a.g);else if(a.t==='rob')robStart();else if(a.t==='steal')steal(a.c);else if(a.t==='sleep')sleep();else if(a.t==='shower')showerToggle();else if(a.t==='gym')gymStart();act=null}
 tb.onpointerdown=e=>{e.stopPropagation();doAct()};
 function toggleFast(){fast=!fast;$('sp').classList.toggle('on',fast);snd(fast?800:400,.1,'sine',.05)}
 function switchW(){if(inv.length>1){selW((ci+1)%inv.length);snd(600,.06,'sine',.04)}}
@@ -618,10 +657,10 @@ $('sp').onpointerdown=e=>{e.stopPropagation();toggleFast()};$('sw').onpointerdow
 // ukládání postupu mezi hrami (coiny, zbraně, auta)
 const SVK='arena3d_save';let svSig='';
 function load(){try{return JSON.parse(localStorage.getItem(SVK))||{}}catch(e){return{}}}
-function save(){try{localStorage.setItem(SVK,JSON.stringify({c:coins,w:inv.filter(s=>s.w>0).map(s=>s.w),k:SPC.map((c,i)=>c.own?i:-1).filter(i=>i>=0),m:MOT.map((c,i)=>c.own?i:-1).filter(i=>i>=0)}))}catch(e){}}
+function save(){try{localStorage.setItem(SVK,JSON.stringify({c:coins,w:inv.filter(s=>s.w>0).map(s=>s.w),k:SPC.map((c,i)=>c.own?i:-1).filter(i=>i>=0),m:MOT.map((c,i)=>c.own?i:-1).filter(i=>i>=0),ph:hasPhone?1:0,s:sila}))}catch(e){}}
 function svInfo(){const v=load(),w=(v.w||[]).length,k=(v.k||[]).length+(v.m||[]).length;$('svi').textContent=v.c||w||k?'Uloženo: '+(v.c||0)+' coinů · zbraně: '+w+' · vozidla: '+k:'';$('rs').style.display=v.c||w||k?'':'none'}
-function upd(){const s=it();$('hpf').style.width=Math.max(0,hp)+'%';$('hpf').style.background=hp>40?'#4dff88':'#ff4d4d';$('w').textContent=wave;$('sc').textContent=score;$('cn').textContent=coins;
- if(!reloading)$('am').textContent=W[cw].n+' '+s.a+'/'+W[cw].mag+(s.r===Infinity?' · ∞':' · '+s.r);$('sw').style.display=inv.length>1&&!drv?'block':'none';if(playing){const g=coins+'|'+inv.length+'|'+SPC.filter(c=>c.own).length+'|'+MOT.filter(c=>c.own).length;if(g!==svSig){svSig=g;save()}}}
+function upd(){const s=it();$('hpf').style.width=Math.max(0,hp/MH()*100)+'%';$('hpf').style.background=hp>MH()*.4?'#4dff88':'#ff4d4d';$('w').textContent=wave;$('sc').textContent=score;$('cn').textContent=coins;
+ if(!reloading)$('am').textContent=W[cw].n+' '+s.a+'/'+W[cw].mag+(s.r===Infinity?' · ∞':' · '+s.r);$('sw').style.display=inv.length>1&&!drv?'block':'none';if(playing){const g=coins+'|'+inv.length+'|'+SPC.filter(c=>c.own).length+'|'+MOT.filter(c=>c.own).length+'|'+hasPhone+'|'+sila;if(g!==svSig){svSig=g;save()}}}
 function nextWave(){wave++;const bw=wave%5===0,n=Math.min(bw?2+wave:4+wave*2,30);for(let i=0;i<n;i++)spawn(false);if(bw)spawn(true);dropRandom(1+Math.floor(Math.random()*3));refillBins();ban(bw?'BOSS! Vlna '+wave:'Vlna '+wave,1600);if(bw)snd(70,.8,'sawtooth',.1);upd()}
 function reload(){const s=it(),w=W[cw];if(reloading||s.a>=w.mag)return;if(s.r<=0){$('am').textContent='BEZ NÁBOJŮ – hledej v koších';snd(120,.08);return}reloading=true;$('am').textContent='NABÍJÍM…';snd(300,.2,'sawtooth');const id=++rid;setTimeout(()=>{if(id!==rid)return;const n=Math.min(w.mag-s.a,s.r);s.a+=n;if(s.r!==Infinity)s.r-=n;reloading=false;upd()},w.rl)}
 const rc=new THREE.Raycaster();
@@ -643,8 +682,8 @@ function hurt(n){hp-=n;dmo=.6;upd();if(hp<=0)over()}
 function over(){save();playing=false;fire=false;closeShop();closeMap();navT=-1;radioOn(0);if(drv){if(drv.moto)drv.g.remove(RIDER);parkCar(drv);drv=null}try{if(score>best){best=score;localStorage.setItem('arena3d_best',best)}}catch(e){}
  $('ov').querySelector('h1').textContent='KONEC HRY';$('ov').querySelectorAll('p')[0].textContent='Skóre: '+score+' · Vlna: '+wave+' · Nejlepší: '+best;$('go').textContent='Znovu';svInfo();$('ov').style.display='flex'}
 function reset(){E.forEach(e=>S.remove(e));E.length=0;PK.forEach(p=>S.remove(p.g));PK.length=0;CN.forEach(c=>S.remove(c.g));CN.length=0;
- if(drv){if(drv.moto)drv.g.remove(RIDER);parkCar(drv);drv=null}radioOn(0);for(let i=DC.length-1;i>=0;i--)if(DC[i].bought){S.remove(DC[i].g);Q.splice(Q.indexOf(DC[i].q),1);DC.splice(i,1)}SPC.forEach(c=>c.own=0);MOT.forEach(c=>c.own=0);misCancel();if(job){jobEnd(' ')}wanted=0;PCARS.splice(0).forEach(g=>S.remove(g));kbx=kbz=0;
- const sv=load();hp=100;coins=sv.c||0;inv=[{w:0,a:W[0].mag,r:Infinity}];(sv.w||[]).forEach(w=>{if(W[w]&&!inv.some(s=>s.w===w))inv.push({w,a:W[w].mag,r:W[w].mag*3})});(sv.k||[]).forEach(i=>{if(SPC[i]&&!SPC[i].own)buyCar(i,1)});(sv.m||[]).forEach(i=>{if(MOT[i]&&!MOT[i].own)buyMoto(i,1)});svSig='';rid++;reloading=false;wave=0;score=0;pl={x:0,z:0,y:0};vy=0;onG=true;yaw=pitch=0;wait=.5;dmo=0;boostT=0;playing=true;act=null;closeShop();
+ if(drv){if(drv.moto)drv.g.remove(RIDER);parkCar(drv);drv=null}radioOn(0);for(let i=DC.length-1;i>=0;i--)if(DC[i].bought){S.remove(DC[i].g);Q.splice(Q.indexOf(DC[i].q),1);DC.splice(i,1)}SPC.forEach(c=>c.own=0);MOT.forEach(c=>c.own=0);misCancel();if(job){jobEnd(' ')}wanted=0;robWave=0;PCARS.splice(0).forEach(p=>S.remove(p.g));kbx=kbz=0;call=null;$('tl').classList.remove('ring');showerOn=false;water.pts.visible=false;gym=null;DUMB.visible=false;
+ const sv=load();sila=sv.s||0;hasPhone=!!sv.ph;$('tl').style.display=hasPhone?'block':'none';callT=performance.now()+40000;hp=MH();coins=sv.c||0;inv=[{w:0,a:W[0].mag,r:Infinity}];(sv.w||[]).forEach(w=>{if(W[w]&&!inv.some(s=>s.w===w))inv.push({w,a:W[w].mag,r:W[w].mag*3})});(sv.k||[]).forEach(i=>{if(SPC[i]&&!SPC[i].own)buyCar(i,1)});(sv.m||[]).forEach(i=>{if(MOT[i]&&!MOT[i].own)buyMoto(i,1)});svSig='';rid++;reloading=false;wave=0;score=0;pl={x:0,z:0,y:0};vy=0;onG=true;yaw=pitch=0;wait=.5;dmo=0;boostT=0;playing=true;act=null;closeShop();
  $('bb').style.display='none';navT=-1;closeMap();tb.style.display='none';tb.dataset.l='';gun.visible=true;fb.style.display=jb.style.display='';refillBins();selW(0);[[1,-7,4],[2,9,-5],[3,-4,-12]].forEach(([w,x,z])=>mkPick(w,x,z));upd()}
 $('rs').onclick=()=>{const b=$('rs');if(b.dataset.c){try{localStorage.removeItem(SVK)}catch(e){}b.dataset.c='';b.textContent='Smazat uložený postup';svInfo()}else{b.dataset.c=1;b.textContent='Opravdu smazat? Klikni znovu'}};svInfo();
 $('go').onclick=()=>{$('ov').style.display='none';snd(400,.1);reset()};
@@ -659,7 +698,7 @@ rz.onpointermove=e=>{if(e.pointerId!==lid)return;yaw-=(e.clientX-lp[0])*.0055;pi
 rz.onpointerup=rz.onpointercancel=e=>{if(e.type==='pointerup'&&tap0&&Math.hypot(e.clientX-tap0.x,e.clientY-tap0.y)<10&&performance.now()-tap0.t<350)tapTalk(e.clientX,e.clientY);tap0=null;if(e.pointerId===lid)lid=null;if(e.pointerType==='mouse')fire=false};
 fb.onpointerdown=e=>{fire=true;fb.setPointerCapture(e.pointerId)};
 fb.onpointerup=fb.onpointercancel=()=>fire=false;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(e.repeat)return;if(k===' '){e.preventDefault();jumpQ=true}else if(k==='e')doAct();else if(k==='q')switchW();else if(k==='r')reload();else if(k==='t')toggleFast();else if(k==='m')toggleMap();else if(k==='n'&&drv)radioNext();else if(k==='escape'){closeShop();closeMap()}else if(k>='1'&&k<='9'&&inv[k-1])selW(k-1)});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(e.repeat)return;if(k===' '){e.preventDefault();jumpQ=true}else if(k==='e')doAct();else if(k==='q')switchW();else if(k==='r')reload();else if(k==='t')toggleFast();else if(k==='m')toggleMap();else if(k==='p'){if($('tel').style.display==='flex')telClose();else telOpen()}else if(k==='n'&&drv)radioNext();else if(k==='escape'){closeShop();closeMap();if(ph)phClose();if($('tel').style.display==='flex')telClose()}else if(k>='1'&&k<='9'&&inv[k-1])selW(k-1)});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 addEventListener('contextmenu',e=>e.preventDefault());
 // ===== zvětšená mapa: jih (park, rodinné domy, benzinka, Motorohlík) a sever (sídliště, stadion, nemocnice) =====
@@ -675,7 +714,7 @@ flat(84,42,M_GR,48,73,.025,4);AR.push({x0:6,z0:52,x1:90,z1:94,c:'#3d6a38',l:'Par
  strip(4.2,cz,cx-px,cz,2.2,M_GV);strip(cx,52,cx,cz-pz,2.2,M_GV);strip(cx+px,cz,91.8,cz,2.2,M_GV);
  for(let k=0;k<8;k++){const a=k*Math.PI/4+Math.PI/8,x=cx+Math.cos(a)*(px+1.9),z=cz+Math.sin(a)*(pz+1.9);bench(x,z,Math.atan2(cx-x,cz-z),0)}
  for(let k=0;k<6;k++){const a=k*Math.PI/3,x=cx+Math.cos(a)*(px+2),z=cz+Math.sin(a)*(pz+2);lamp(x,z,Math.atan2(-(cz-z),cx-x),0)}
- const TP=[];for(let i=0;i<400&&TP.length<34;i++){const x=8+Math.random()*80,z=54+Math.random()*38;if(((x-cx)/(px+4))**2+((z-cz)/(pz+4))**2<1||(Math.abs(z-cz)<3&&(x<cx-px||x>cx+px))||(Math.abs(x-cx)<3&&z<cz)||(x>9&&x<29&&z>54&&z<69)||(Math.abs(x-78)<4&&Math.abs(z-59)<4)||TP.some(([a,b])=>Math.hypot(a-x,b-z)<5.5))continue;TP.push([x,z]);tree(x,z,0)}
+ const TP=[];for(let i=0;i<400&&TP.length<34;i++){const x=8+Math.random()*80,z=54+Math.random()*38;if(((x-cx)/(px+4))**2+((z-cz)/(pz+4))**2<1||(Math.abs(z-cz)<3&&(x<cx-px||x>cx+px))||(Math.abs(x-cx)<3&&z<cz)||(x>9&&x<29&&z>54&&z<69)||(Math.abs(x-78)<4&&Math.abs(z-59)<4)||(x>3&&x<30&&z>74&&z<93)||TP.some(([a,b])=>Math.hypot(a-x,b-z)<5.5))continue;TP.push([x,z]);tree(x,z,0)}
  // dětské hřiště
  flat(14,10,M_SND,19,61.5,.03);[[19,56.5,14,.25],[19,66.5,14,.25]].forEach(([x,z,w])=>sBox(w,.22,.25,M_DR,x,.11,z));[[12,61.5],[26,61.5]].forEach(([x,z])=>sBox(.25,.22,10,M_DR,x,.11,z));
  [[14.4,58.8],[15.6,58.8],[14.4,60],[15.6,60]].forEach(([x,z])=>sCyl(.06,.06,1.7,M_YEL,x,.85,z,null,6));sBox(1.4,.1,1.4,M_RED,15,1.7,59.4);sBox(1.4,.5,.05,M_RED,15,2,58.7);
@@ -747,12 +786,12 @@ function jobUpd(now){if(!job)return;const H=HL[0];if(hallAt(pl.x,pl.z)!==0){jobE
  if(!job.cust&&now>job.nextC){const g=mkPed();g.position.set(H.K[0]+1.3,0,H.K[1]+H.nz*1.5);g.rotation.y=H.nz>0?Math.PI:0;S.add(g);job.cust=g;say(g,pick(['Jednu pizzu, prosím!','Margheritu s sebou!','Dobrý den, pizzu se salámem!','Dvě pizzy, prosím!']),3500)}}
 function serve(){const g=job.cust;job.cust=null;job.served++;say(g,'Děkuji, na shledanou!',1600);snd(900,.1,'sine',.05);setTimeout(()=>S.remove(g),1500);job.nextC=performance.now()+7000+Math.random()*7000;if(job.served%3===0){coins++;ban('Spropitné +1 coin',1400);upd()}}
 // rozvoz: vezmi zakázku v Pizzerii nebo supermarketu a doruč ji
-function misStart(k){if(mis)return;const it_=k==='pizza'?pick(['pizzu','dvě pizzy','pizzu Margherita']):pick(['rohlíky','Colu','nákup','banány','mléko a rohlíky']);
+function misStart(k,rw,boss){if(mis)return;const it_=pick({pizza:['pizzu','dvě pizzy','pizzu Margherita'],market:['rohlíky','Colu','nákup','banány','mléko a rohlíky'],flower:['kytici růží','tulipány','slunečnice','květináč s kytkou'],phone:['opravený telefon','nový telefon','nabíječku']}[k]||['balíček']);
  const ds=DEST.filter(d=>Math.hypot(d.x-pl.x,d.z-pl.z)>45),d=pick(ds.length?ds:DEST),dist=Math.hypot(d.x-pl.x,d.z-pl.z),npc=mkPed();npc.position.set(d.x,d.gy,d.z);npc.rotation.y=Math.atan2(pl.x-d.x,pl.z-d.z);S.add(npc);
  const mk=new THREE.Mesh(new THREE.ConeGeometry(.35,.7,4),new THREE.MeshBasicMaterial({color:0xffd84d}));mk.rotation.x=Math.PI;mk.position.set(d.x,2.9,d.z);S.add(mk);
- mis={item:it_,d,npc,mk,t0:performance.now(),lim:Math.round(35+dist/3),rew:3+Math.round(dist/35)};closeShop();ban('Rozvoz: '+it_+' → '+d.n,2400);snd(700,.1,'sine',.05)}
+ mis={item:it_,d,npc,mk,boss,t0:performance.now(),lim:Math.round(35+dist/3),rew:rw||3+Math.round(dist/35)};closeShop();ban('Rozvoz: '+it_+' → '+d.n,2400);snd(700,.1,'sine',.05)}
 function misCancel(){if(!mis)return;S.remove(mis.npc);S.remove(mis.mk);mis=null}
-function misDone(){const m=mis;let r=m.rew;const ok=(performance.now()-m.t0)/1000<=m.lim;if(ok)r+=2;if(drv&&drv.van)r+=1;coins+=r;say(m.npc,'Děkuji moc! Tady máš '+r+' ●',2600);S.remove(m.mk);const g=m.npc;setTimeout(()=>S.remove(g),3000);mis=null;ban('Doručeno! +'+r+' coinů'+(ok?' (včas +2)':'')+(drv&&drv.van?' (dodávka +1)':''),2200);snd(1300,.15,'sine',.07);upd()}
+function misDone(){const m=mis;let r=m.rew;const ok=(performance.now()-m.t0)/1000<=m.lim;if(ok)r+=2;if(drv&&drv.van)r+=1;coins+=r;say(m.npc,'Děkuji moc! Tady máš '+r+' ●',2600);S.remove(m.mk);const g=m.npc;setTimeout(()=>S.remove(g),3000);if(m.boss)MSG.unshift(m.boss+': Díky! Poslal jsem ti '+r+' ●');mis=null;ban('Doručeno! +'+r+' coinů'+(ok?' (včas +2)':'')+(drv&&drv.van?' (dodávka +1)':''),2200);snd(1300,.15,'sine',.07);upd()}
 // banka: vykradení přivolá policii, porazíš-li ji, dostaneš 20 coinů
 const ROB={x:3.3,z:-18};
 function copLook(){return{sh:0x1f3a6e,pa:0x18223a,sk:pick([0xf1c9a5,0xe0b48f,0xc99a74,0x8d5a3a]),ha:0x2a1d14,cap:0x14213d,shoe:0x111111,ey:0x1a1a1a,ls:1}}
@@ -760,13 +799,11 @@ function spawnCop(x,z){const bm=new THREE.MeshLambertMaterial({vertexColors:true
  const gn=new THREE.Mesh(new THREE.BoxGeometry(.06,.1,.24),BK);gn.position.set(0,-.66,.1);H.A[1].add(gn);
  [H.body,H.head,...H.L.map(p=>p.children[0]),...H.A.map(p=>p.children[0])].forEach(m=>m.userData.e=e);H.head.userData.head=true;
  e.position.set(x,0,z);e.userData={hp:6,mh:6,sp:3.4,bm,hm,L:H.L,pol:1,nf:performance.now()+1500+Math.random()*2000};S.add(e);E.push(e)}
-function mkPoliceCar(x,z,r){const g=mkCar(0xf4f4f4);[[0xff2a2a,-.3],[0x2a6bff,.3]].forEach(([c,dx])=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.5,.14,.3),new THREE.MeshBasicMaterial({color:c}));l.position.set(dx,1.5,-.3);g.add(l)});const st=new THREE.Mesh(new THREE.BoxGeometry(.02,.22,3.6),new THREE.MeshBasicMaterial({color:0x2a4bd1}));[-1,1].forEach(s=>{const q=st.clone();q.position.set(s*.947,.68,0);g.add(q)});g.position.set(x,0,z);g.rotation.y=r;PCARS.push(g);return g}
-function robStart(){wanted=1;robCd=performance.now()+150000;ban('Banka vykradena! Přijíždí policie!',2600);[0,1,2].forEach(i=>setTimeout(()=>{snd(950,.25,'square',.06);setTimeout(()=>snd(700,.25,'square',.06),260)},i*560));
- const n=5;for(let i=0;i<n;i++){let x,z,k=0;do{const a=Math.random()*6.283,r=24+Math.random()*14;x=pl.x+Math.cos(a)*r;z=pl.z+Math.sin(a)*r;k++}while((blocked(x,z)||hallAt(x,z)>=0)&&k<60);spawnCop(x,z)}
- for(let n=0,k=0;n<2&&k<60;k++){const a=Math.random()*6.283,r=10+Math.random()*16,x=pl.x+Math.cos(a)*r,z=pl.z+Math.sin(a)*r;if([0,1.4,-1.4].every(o=>!blocked(x+Math.sin(a)*o*1.5,z+Math.cos(a)*o*1.5))&&hallAt(x,z)<0){mkPoliceCar(x,z,a);n++}}}
-function robCheck(){if(wanted&&!E.some(e=>e.userData.pol)){wanted=0;coins+=20;ban('Policie poražena! +20 coinů',2600);snd(1500,.3,'sine',.08);PCARS.splice(0).forEach(g=>S.remove(g));upd()}}
+function mkPoliceCar(x,z,r){const g=mkCar(0xf4f4f4);[[0xff2a2a,-.3],[0x2a6bff,.3]].forEach(([c,dx])=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.5,.14,.3),new THREE.MeshBasicMaterial({color:c}));l.position.set(dx,1.5,-.3);g.add(l)});const st=new THREE.Mesh(new THREE.BoxGeometry(.02,.22,3.6),new THREE.MeshBasicMaterial({color:0x2a4bd1}));[-1,1].forEach(s=>{const q=st.clone();q.position.set(s*.947,.68,0);g.add(q)});g.position.set(x,0,z);g.rotation.y=r;PCARS.push({g,r,dep:0,st:0,tw:0});return g}
+function robStart(){wanted=1;robWave=1;robNext=performance.now()+25000;robHide=0;robCd=performance.now()+150000;ban('Banka vykradena! Policie tě bude honit po celé mapě!',2800);siren();spawnPoliceWave(4,2)}
+function robCheck(){if(!wanted)return;if(!E.some(e=>e.userData.pol)&&!PCARS.some(p=>!p.dep)){if(robWave<3)robNext=0;else{wanted=0;const r=20+5*(robWave-1);coins+=r;ban('Policie poražena! +'+r+' coinů',2800);snd(1500,.3,'sine',.08);setTimeout(()=>{if(!wanted)PCARS.splice(0).forEach(p=>S.remove(p.g))},8000);upd()}}}
 function copShot(e,now){const from=e.localToWorld(new THREE.Vector3(.3,1.45,.5)),to=C.position.clone().add(new THREE.Vector3((Math.random()-.5)*.6,-.25,(Math.random()-.5)*.6)),l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([from,to]),new THREE.LineBasicMaterial({color:0xffe9a8,transparent:true,opacity:.8}));l.userData={t:.07};S.add(l);FX.push(l);snd(430,.08,'square',.035);if(Math.random()<(drv?.3:.42))hurt(drv?3:5)}
-function hudUpd(now){const el=$('mis');let t='',cls='';if(job){t='Práce v pizzerii '+fmtT(now-job.t0)+' · vyděláno '+job.paid+' ● · obslouženo '+job.served}else if(wanted){const n=E.filter(e=>e.userData.pol).length;t='Policie: '+n+' · poraz je a získáš 20 ●';cls='cop'}else if(mis){const left=mis.lim-(now-mis.t0)/1000|0;t='Rozvoz: '+mis.item+' → '+mis.d.n+' · '+Math.round(Math.hypot(mis.d.x-pl.x,mis.d.z-pl.z))+' m · '+(left>=0?'⏱ '+left+' s':'pozdě, ale doruč!')}
+function hudUpd(now){const el=$('mis');let t='',cls='';if(job){t='Práce v pizzerii '+fmtT(now-job.t0)+' · vyděláno '+job.paid+' ● · obslouženo '+job.served}else if(wanted){const n=E.filter(e=>e.userData.pol).length;t='Policie: '+n+' · vlna '+robWave+'/3'+(robWave<3?' · posily za '+Math.max(0,(robNext-now)/1000|0)+' s':'')+' · poraz je, nebo se schovej (Úkryt, Můj dům)';cls='cop'}else if(mis){const left=mis.lim-(now-mis.t0)/1000|0;t='Rozvoz: '+mis.item+' → '+mis.d.n+' · '+Math.round(Math.hypot(mis.d.x-pl.x,mis.d.z-pl.z))+' m · '+(left>=0?'⏱ '+left+' s':'pozdě, ale doruč!')}
  if(t!==el.dataset.t){el.dataset.t=t;el.textContent=t;el.style.display=t?'block':'none';el.className=cls}}
 // krádež auta z provozu: řidič vyskočí a uteče
 const FLEE=[];
@@ -826,16 +863,84 @@ function radioSet(i){try{ac=ac||new(window.AudioContext||window.webkitAudioConte
 function radioNext(){if(rad>=2){radioSet(-1);radLast=-1}else radioSet(rad+1)}
 function radioOn(on){$('rb').style.display=on?'block':'none';if(on){if(radLast>=0)radioSet(radLast);else $('rb').textContent='RÁDIO VYP'}else{const k=radLast;radioSet(-1);radLast=k}}
 $('rb').onpointerdown=e=>{e.stopPropagation();radioNext()};
+// ===== honička s policií po celé mapě: auta pronásledují hráče, přijíždějí posily =====
+let robWave=0,robNext=0,robHide=0;
+function spawnPoliceWave(n,nc){for(let i=0;i<n;i++){let x,z,k=0;do{const a=Math.random()*6.283,r=26+Math.random()*18;x=pl.x+Math.cos(a)*r;z=pl.z+Math.sin(a)*r;k++}while((blocked(x,z)||hallAt(x,z)>=0)&&k<60);if(k<60)spawnCop(x,z)}
+ for(let c=0,k=0;c<nc&&k<80;k++){const a=Math.random()*6.283,r=40+Math.random()*25,x=pl.x+Math.cos(a)*r,z=pl.z+Math.sin(a)*r;if(!blocked(x,z)&&hallAt(x,z)<0){mkPoliceCar(x,z,Math.atan2(pl.x-x,pl.z-z));c++}}}
+function siren(){[0,1,2].forEach(i=>setTimeout(()=>{snd(950,.25,'square',.06);setTimeout(()=>snd(700,.25,'square',.06),260)},i*560))}
+function copsClear(){E.filter(e=>e.userData.pol).forEach(e=>{e.userData.dead=1;S.remove(e);E.splice(E.indexOf(e),1)});PCARS.splice(0).forEach(p=>S.remove(p.g))}
+function robUpd(dt,now,pb){if(!wanted)return;
+ for(const p of PCARS){if(p.dep)continue;const g=p.g,dx=pl.x-g.position.x,dz=pl.z-g.position.z,d=Math.hypot(dx,dz);
+  if(d<18){p.dep=1;[1,-1].forEach(s=>{const x=g.position.x+Math.cos(p.r)*2*s,z=g.position.z-Math.sin(p.r)*2*s;if(!blocked(x,z))spawnCop(x,z)});snd(300,.15,'square',.04);continue}
+  const th=Math.atan2(dx,dz),free=a=>[1.6,3.2,5].every(L=>!blocked(g.position.x+Math.sin(a)*L,g.position.z+Math.cos(a)*L)&&hallAt(g.position.x+Math.sin(a)*L,g.position.z+Math.cos(a)*L)<0);let ta=null;for(const o of [0,.45,-.45,.9,-.9,1.4,-1.4,2,-2,2.7,-2.7]){if(free(th+o)){ta=th+o;break}}
+  const sp=(drv?16:12)*dt;if(ta!==null){p.r+=Math.max(-3*dt,Math.min(3*dt,angD(ta,p.r)));const nx=g.position.x+Math.sin(p.r)*sp,nz=g.position.z+Math.cos(p.r)*sp;if(!blocked(nx,nz)&&!blocked(nx+Math.sin(p.r)*1.9,nz+Math.cos(p.r)*1.9)){g.position.x=nx;g.position.z=nz;p.st=Math.max(0,p.st-dt)}else p.st+=dt}else p.st+=dt;
+  if(p.st>3){for(let k=0;k<40;k++){const a=Math.random()*6.283,r=28+Math.random()*10,x=pl.x+Math.cos(a)*r,z=pl.z+Math.sin(a)*r;if(!blocked(x,z)&&hallAt(x,z)<0){g.position.set(x,0,z);p.r=Math.atan2(pl.x-x,pl.z-z);p.st=0;break}}}
+  g.rotation.y=p.r}
+ if(robWave<3&&now>robNext){robWave++;robNext=now+25000;spawnPoliceWave(2+robWave,1);ban('Přijíždějí posily! (vlna '+robWave+'/3)',2000);siren()}
+ if(pb>=0&&HL[pb].safe){robHide+=dt;if(robHide>8){copsClear();wanted=0;robHide=0;ban('Schoval ses – policie tě ztratila',2600)}}else robHide=0}
+// ===== oprava telefonu: prstem spoj přetržený červený drát =====
+const PHP=[[[60,92],[240,388]],[[60,92],[240,170],[60,250],[240,330],[150,400]],[[60,400],[60,120],[240,120],[240,400]],[[150,84],[60,200],[240,290],[150,404]],[[240,92],[240,240],[60,240],[60,400]]];
+let ph=null;
+function phoneGame(){closeShop();menu=true;fire=false;jid=null;jv={x:0,y:0};kb.style.display='none';ph={path:pick(PHP),pts:[],on:false,done:false};$('pht').textContent='Přejeď prstem od jednoho konce červeného drátu ke druhému.';$('phg').style.display='flex';phDraw()}
+function phClose(){$('phg').style.display='none';ph=null;menu=false}
+const phPos=e=>{const r=$('phc').getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*480/r.height]};
+function dSeg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+const phNear=p=>{let m=1e9;for(let i=0;i<ph.path.length-1;i++)m=Math.min(m,dSeg(p,ph.path[i],ph.path[i+1]));return m};
+function phDraw(){const g=$('phc').getContext('2d'),P=ph.path,s0=P[0],s1=P[P.length-1];g.clearRect(0,0,300,480);
+ g.fillStyle='#14171c';g.beginPath();g.roundRect(8,8,284,464,34);g.fill();g.fillStyle='#1f6f4a';g.beginPath();g.roundRect(22,22,256,436,22);g.fill();
+ g.fillStyle='#3a3f47';g.fillRect(70,150,160,190);g.fillStyle='#565c66';g.fillRect(78,158,144,174);g.fillStyle='#9aa0a8';g.font='bold 18px sans-serif';g.textAlign='center';g.fillText('BATERIE',150,250);
+ [[40,40,40,28],[230,40,34,34],[40,420,50,24],[200,424,60,18],[120,40,50,22]].forEach(([x,y,w,h])=>{g.fillStyle='#22252b';g.fillRect(x,y,w,h);g.fillStyle='#c9a227';for(let i=0;i<w;i+=6)g.fillRect(x+i,y+h,3,4)});
+ [[30,30],[270,30],[30,450],[270,450]].forEach(([x,y])=>{g.fillStyle='#b8bec6';g.beginPath();g.arc(x,y,6,0,7);g.fill()});
+ g.strokeStyle='rgba(255,255,255,.5)';g.setLineDash([8,8]);g.lineWidth=3;g.beginPath();g.moveTo(...s0);P.slice(1).forEach(p=>g.lineTo(...p));g.stroke();g.setLineDash([]);
+ g.lineCap='round';g.lineJoin='round';g.strokeStyle='#d61f2a';g.lineWidth=9;[[s0,P[1]],[s1,P[P.length-2]]].forEach(([a,b])=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);g.beginPath();g.moveTo(...a);g.lineTo(a[0]+dx/L*20,a[1]+dy/L*20);g.stroke()});
+ if(ph.pts.length>1){g.strokeStyle='#ff3b3b';g.beginPath();g.moveTo(...ph.pts[0]);ph.pts.forEach(p=>g.lineTo(...p));g.stroke()}
+ [s0,s1].forEach((p,i)=>{g.fillStyle='#d4af37';g.beginPath();g.arc(...p,15,0,7);g.fill();g.fillStyle=i?'#7a1010':'#ffdddd';g.beginPath();g.arc(...p,7,0,7);g.fill()});
+ if(ph.done){g.fillStyle='rgba(40,200,90,.85)';g.beginPath();g.arc(150,240,60,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=12;g.beginPath();g.moveTo(120,240);g.lineTo(142,264);g.lineTo(182,214);g.stroke();for(let i=0;i<14;i++){const a=i/14*6.28;g.strokeStyle='#ffd84d';g.lineWidth=3;g.beginPath();g.moveTo(150+Math.cos(a)*70,240+Math.sin(a)*70);g.lineTo(150+Math.cos(a)*90,240+Math.sin(a)*90);g.stroke()}}}
+{const c=$('phc');c.onpointerdown=e=>{if(!ph||ph.done)return;const p=phPos(e);if(Math.hypot(p[0]-ph.path[0][0],p[1]-ph.path[0][1])<30){ph.on=true;ph.pts=[p];c.setPointerCapture(e.pointerId);snd(600,.05,'sine',.03)}};
+ c.onpointermove=e=>{if(!ph||!ph.on)return;const p=phPos(e),P=ph.path,end=P[P.length-1];if(phNear(p)>28){ph.on=false;ph.pts=[];$('pht').textContent='Drát se přetrhl! Zkus to znovu od začátku.';snd(120,.25,'sawtooth',.05);phDraw();return}ph.pts.push(p);
+  if(Math.hypot(p[0]-end[0],p[1]-end[1])<26){ph.on=false;ph.done=true;coins+=3;upd();$('pht').textContent='Telefon opraven! +3 ●';snd(1300,.2,'sine',.07);setTimeout(()=>snd(1700,.2,'sine',.06),150);setTimeout(()=>{if(ph&&ph.done)phClose()},1800)}phDraw()};
+ c.onpointerup=c.onpointercancel=()=>{if(ph&&ph.on){ph.on=false;ph.pts=[];$('pht').textContent='Musíš dojet až na druhý konec drátu. Zkus to znovu.';phDraw()}}}
+$('phx').onclick=phClose;
+// ===== mobil: šéf ti zavolá s prací, telefon pípne a zavibruje =====
+let hasPhone=false,call=null,callT=0;const MSG=[];
+const CALLERS=[{n:'Šéf z Pizzerie',k:'pizza',t:'Ahoj! Potřebuju hned rozvézt pizzu. Dostaneš 12 ●. Bereš to?',rew:12},{n:'Paní z Květinářství',k:'flower',t:'Dobrý den, nerozvezl bys kytici? Zaplatím 10 ●.',rew:10},{n:'Vedoucí Kamuflantu',k:'market',t:'Čau, máme objednávku nákupu. Odměna 11 ●!',rew:11},{n:'Servis Telefony',k:'phone',t:'Zákazník čeká na opravený telefon. Dovezeš mu ho? 9 ●',rew:9}];
+function buyPhone(){hasPhone=true;$('tl').style.display='block';callT=performance.now()+20000;MSG.unshift('Vítej! Šéfové ti sem budou volat s prací.');ban('Máš mobil! Šéfové ti budou volat s prací.',2400)}
+function ring(){call.next=performance.now()+6000;try{navigator.vibrate&&navigator.vibrate([200,120,200])}catch(e){}[0,1].forEach(i=>setTimeout(()=>{snd(1320,.12,'sine',.07);setTimeout(()=>snd(990,.12,'sine',.07),140)},i*420));$('tl').classList.add('ring');ban('Volá ti '+call.n+'! Otevři TELEFON',2000)}
+function callUpd(now){if(!hasPhone||!playing)return;if(!call&&!mis&&!job&&!wanted&&now>callT){call=Object.assign({},pick(CALLERS),{t0:now});ring()}else if(call){if(now-call.t0>30000){MSG.unshift('Zmeškaný hovor: '+call.n);call=null;callT=now+60000;$('tl').classList.remove('ring')}else if(!menu&&now>call.next)ring()}}
+function telOpen(){if(!hasPhone||!playing)return;menu=true;fire=false;jid=null;jv={x:0,y:0};kb.style.display='none';telDraw();$('tel').style.display='flex'}
+function telClose(){$('tel').style.display='none';menu=false}
+function telDraw(){const s=$('tsc');s.textContent='';const h=document.createElement('div');h.className='tbar';h.textContent=new Date().toTimeString().slice(0,5)+' · '+coins+' ●';s.append(h);
+ if(call){const c=document.createElement('div');c.className='tcall';c.innerHTML='<b></b><p></p>';c.querySelector('b').textContent='Volá: '+call.n;c.querySelector('p').textContent=call.t;const a=document.createElement('button'),d=document.createElement('button');a.textContent='Přijmout';a.className='ok';d.textContent='Odmítnout';
+  a.onclick=()=>{const k=call;call=null;$('tl').classList.remove('ring');telClose();if(mis)misCancel();misStart(k.k,k.rew,k.n);MSG.unshift(k.n+': Díky, počítám s tebou!');callT=performance.now()+120000+Math.random()*60000};
+  d.onclick=()=>{MSG.unshift('Odmítnuto: '+call.n);call=null;$('tl').classList.remove('ring');callT=performance.now()+90000;telDraw()};c.append(a,d);s.append(c)}
+ else{const st=document.createElement('div');st.className='tmis';st.textContent=mis?'Právě rozvážíš: '+mis.item+' → '+mis.d.n:job?'Pracuješ v Pizzerii':wanted?'Pozor, honí tě policie!':'Žádná práce. Šéf ti zavolá.';s.append(st)}
+ const t=document.createElement('div');t.className='tmsgs';(MSG.length?MSG:['Zatím žádné zprávy.']).slice(0,6).forEach(m=>{const p=document.createElement('p');p.textContent=m;t.append(p)});s.append(t)}
+$('tl').onpointerdown=e=>{e.stopPropagation();telOpen()};$('telx').onclick=telClose;
+// ===== můj dům: postel, sprcha, posilovna =====
+let sila=0,gym=null,showerOn=false;const MH=()=>100+sila;
+const HOME=HL.find(h=>h.kind==='home');
+{const x=HOME.x,z=HOME.z,w=16,d=12,h=HOME.h;const sh=new THREE.Shape();sh.moveTo(-w/2-.6,0);sh.lineTo(w/2+.6,0);sh.lineTo(0,3);sh.closePath();const rg=new THREE.ExtrudeGeometry(sh,{depth:d+1,bevelEnabled:false});rg.translate(0,0,-(d+1)/2);sPut(rg,M_RF,x,h+.34,z,0,{occ:true});
+ [1,-1].forEach(s=>{const t=new THREE.Shape();t.moveTo(-w/2,0);t.lineTo(w/2,0);t.lineTo(0,2.7);t.closePath();const tg=new THREE.ShapeGeometry(t);if(s<0)tg.rotateY(Math.PI);tg.translate(0,0,s*(d/2+.2));sPut(tg,M_PLA,x,h+.34,z)});
+ flat(5,7.6,M_CB,7.6,z,.03,3);[[5.1],[10.1]].forEach(([px])=>{const m=new THREE.PlaneGeometry(.12,7.4);m.rotateX(-Math.PI/2);m.translate(px,.04,z);sAdd(m,slM,{cast:false})});planeAt(signTex('P','#1f4fd1','#ffffff'),.8,.8,10.6,1.9,z-3.5,Math.PI/2);sCyl(.04,.04,1.6,M_BM,10.6,.8,z-3.5,null,6);
+ [-1,1].forEach(s=>{for(let k=0;k<4;k++)sPut(new THREE.SphereGeometry(.18,6,5),new THREE.MeshLambertMaterial({color:[0xe74c3c,0xf1c40f,0xff6fa8,0xffffff][k]}),x+s*(2.4+k*.6),.3,z-d/2-.6);sBox(2.6,.25,.7,M_DR,x+s*3.3,.12,z-d/2-.6)});
+ sBox(.3,.35,.25,M_RED,x+5,1.05,z-d/2-1.6);sCyl(.04,.04,.9,M_BM,x+5,.45,z-d/2-1.6,null,6);AR.push({x0:4,z0:z-d/2-2,x1:x+w/2,z1:z+d/2,c:'#4f6e3c',l:null})}
+const water=(()=>{const n=220,p=new Float32Array(n*3);const pts=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(p,3)),new THREE.PointsMaterial({map:dotTex(1),color:0xcdeeff,size:.11,transparent:true,opacity:.9,depthWrite:false}));pts.visible=false;pts.frustumCulled=false;S.add(pts);return{pts,p,n}})();
+function waterUpd(dt){if(!showerOn)return;const[x,z]=HOME.shower,a=water.p;for(let i=0;i<water.n;i++){let y=a[i*3+1]-dt*(4+(i%7)*.3);if(y<.12||a[i*3+1]===0){const r=Math.random()*.22,t=Math.random()*6.28;a[i*3]=x+Math.cos(t)*r;a[i*3+2]=z+Math.sin(t)*r;y=2.1-Math.random()*.4}a[i*3+1]=y}water.pts.geometry.attributes.position.needsUpdate=true}
+function showerToggle(){showerOn=!showerOn;water.pts.visible=showerOn;ban(showerOn?'Sprcha teče':'Sprcha vypnutá',900);snd(showerOn?500:300,.15,'sine',.04)}
+function sleep(){const f=$('fade');f.style.opacity=1;menu=true;setTimeout(()=>{const night=TT>.47||TT<.03;if(night)TT=.05;hp=MH();upd();ban(night?'Dobré ráno! Noc jsi prospal.':'Odpočinul sis, máš plný život.',2400);f.style.opacity=0;menu=false},1100)}
+const DUMB=(()=>{const g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.26,8),SL);b.rotation.z=Math.PI/2;g.add(b);[-1,1].forEach(s=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.05,12),BK);w.rotation.z=Math.PI/2;w.position.x=s*.13;g.add(w)});g.position.set(.12,-.25,-.4);g.visible=false;C.add(g);return g})();
+function gymStart(){if(gym)return;gym={t0:performance.now()};gun.visible=false;DUMB.visible=true;ban('Posiluješ…',1200)}
+function gymUpd(now){if(!gym)return;const k=(now-gym.t0)/4000;DUMB.position.y=-.32+Math.abs(Math.sin(k*Math.PI*6))*.22;if(k>=1){gym=null;DUMB.visible=false;gun.visible=!drv;sila=Math.min(50,sila+1);hp=Math.min(MH(),hp+10);upd();ban('Síla +1 (celkem '+sila+') · max. život '+MH(),2200);snd(900,.15,'sine',.06)}}
 sFlush();
 // minimapa
 const mm=$('mm'),mg=mm.getContext('2d'),MMW=150,MMH=82,mk=1,mmb=document.createElement('canvas');mm.width=MMW*2;mm.height=MMH*2;mmb.width=(BX1-BX0)*2;mmb.height=BZ*4;let oX=0,oZ=0;
-const sX=x=>x-BX0,sZ=z=>z+BZ,mX=x=>x-BX0-oX,mZ=z=>z+BZ-oZ,HC={pizza:'#e74c3c',army:'#9acd32',market:'#f1c40f',cars:'#3fa9f5',safe:'#2ecc71',moto:'#ff8c42'};
+const sX=x=>x-BX0,sZ=z=>z+BZ,mX=x=>x-BX0-oX,mZ=z=>z+BZ-oZ,HC={pizza:'#e74c3c',army:'#9acd32',market:'#f1c40f',cars:'#3fa9f5',safe:'#2ecc71',moto:'#ff8c42',phone:'#5dade2',flower:'#ff6fa8',home:'#ffd84d'};
 function mapBase(g,X,Z,k){g.fillStyle='#253041';g.fillRect(X(BX0),Z(-BZ),(BX1-BX0)*k,BZ*2*k);AR.forEach(a=>{if(a.c){g.fillStyle=a.c;g.fillRect(X(a.x0),Z(a.z0),(a.x1-a.x0)*k,(a.z1-a.z0)*k)}});PNDS.forEach(([x,z,rx,rz])=>{g.fillStyle='#3a7ea0';g.beginPath();g.ellipse(X(x),Z(z),rx*k,rz*k,0,0,7);g.fill()});
  g.fillStyle='#5b6070';[0,-RZ,RZ].forEach(z=>g.fillRect(X(RX0-2.5),Z(z-2.5),(RW+5)*k,5*k));[0,R2,RX0,RX1].forEach(x=>g.fillRect(X(x-2.5),Z(-RZ-2.5),5*k,(RZ*2+5)*k));
  g.fillStyle='#46506a';B.forEach(([x,z,w,d])=>g.fillRect(X(x-w/2),Z(z-d/2),w*k,d*k));HL.forEach(H=>{g.fillStyle=HC[H.kind];g.fillRect(X(H.x0),Z(H.z0),(H.x1-H.x0)*k,(H.z1-H.z0)*k)})}
 {const g=mmb.getContext('2d');g.scale(2,2);mapBase(g,sX,sZ,1)}
 function drawMM(now){oX=Math.max(0,Math.min(BX1-BX0-MMW,pl.x-BX0-MMW/2));oZ=Math.max(0,Math.min(BZ*2-MMH,pl.z+BZ-MMH/2));mg.setTransform(1,0,0,1,0,0);mg.clearRect(0,0,MMW*2,MMH*2);mg.drawImage(mmb,oX*2,oZ*2,MMW*2,MMH*2,0,0,MMW*2,MMH*2);mg.setTransform(2,0,0,2,0,0);
- mg.fillStyle='#ffd84d';CN.forEach(c=>mg.fillRect(mX(c.x)-1,mZ(c.z)-1,2,2));mg.fillStyle='#bfe6ff';DC.forEach(c=>mg.fillRect(mX(c.g.position.x)-1.5,mZ(c.g.position.z)-1.5,3,3));
+ mg.fillStyle='#ffd84d';CN.forEach(c=>mg.fillRect(mX(c.x)-1,mZ(c.z)-1,2,2));mg.fillStyle='#4d8dff';PCARS.forEach(p=>mg.fillRect(mX(p.g.position.x)-2.5,mZ(p.g.position.z)-2.5,5,5));mg.fillStyle='#bfe6ff';DC.forEach(c=>mg.fillRect(mX(c.g.position.x)-1.5,mZ(c.g.position.z)-1.5,3,3));
  E.forEach(e=>{const u=e.userData,b=u.boss;mg.fillStyle=u.pol?'#4d8dff':b?'#ff4dd2':'#ff3b3b';mg.fillRect(mX(e.position.x)-(b?3:1.5),mZ(e.position.z)-(b?3:1.5),b?6:3,b?6:3)});
  if(navT>=0){const H=HL[navT],k2=.5+.5*Math.sin(now/200);mg.strokeStyle='rgba(255,216,77,'+(.5+.5*k2)+')';mg.lineWidth=2;mg.strokeRect(mX(H.x0)-2,mZ(H.z0)-2,(H.x1-H.x0)+4,(H.z1-H.z0)+4)}
  if(mis){mg.fillStyle='#ffd84d';mg.strokeStyle='#000';mg.lineWidth=1;mg.beginPath();mg.arc(Math.max(4,Math.min(MMW-4,mX(mis.d.x))),Math.max(4,Math.min(MMH-4,mZ(mis.d.z))),3.5+Math.sin(now/150),0,7);mg.fill();mg.stroke()}
@@ -902,7 +1007,7 @@ function update(dt,now){
    else{const H=HL[pb];[tx,tz]=H.out;const d0=Math.hypot(tx-e.position.x,tz-e.position.z);if(H.safe){if(d0<3.5){tx=e.position.x;tz=e.position.z}}else if(d0<1.3)e.position.set(H.in[0],0,H.in[1])}}
   if(u.frz&&u.frz<now){u.frz=0;u.bm.emissive.setHex(0);u.hm.emissive.setHex(0)}
   const ex=tx-e.position.x,ez=tz-e.position.z,d=Math.hypot(ex,ez)||1,reach=u.boss?2.4:1.2;
-  if(u.pol&&nr){let mv=0;if(!u.frz){mv=d>13?1:d<7?-1:0;if(mv){const v=u.sp*dt*mv,nx=e.position.x+ex/d*v,nz=e.position.z+ez/d*v;if(!blocked(nx,e.position.z))e.position.x=nx;if(!blocked(e.position.x,nz))e.position.z=nz}if(now>u.nf&&d<26){u.nf=now+1300+Math.random()*1300;copShot(e,now)}}e.rotation.y=Math.atan2(ex,ez);const ph=mv?Math.sin(now/150+e.id)*.7:0;u.L.forEach((q,i)=>q.rotation.x=i%2?-ph:ph);continue}
+  if(u.pol&&nr){let mv=0;if(!u.frz){mv=d>13?1:d<7?-1:0;if(mv){const v=u.sp*(d>25?1.9:1)*dt*mv,nx=e.position.x+ex/d*v,nz=e.position.z+ez/d*v;if(!blocked(nx,e.position.z))e.position.x=nx;if(!blocked(e.position.x,nz))e.position.z=nz}if(now>u.nf&&d<26){u.nf=now+1300+Math.random()*1300;copShot(e,now)}}e.rotation.y=Math.atan2(ex,ez);const ph=mv?Math.sin(now/150+e.id)*.7:0;u.L.forEach((q,i)=>q.rotation.x=i%2?-ph:ph);continue}
   if(!u.frz){if(d>reach||!nr){const v=u.sp*dt,nx=e.position.x+ex/d*v,nz=e.position.z+ez/d*v;if(d>.3){if(!blocked(nx,e.position.z))e.position.x=nx;if(!blocked(e.position.x,nz))e.position.z=nz}}
    else if(!drv&&pl.y<1)hurt((u.boss?40:22)*dt)}
   if(d>.3)e.rotation.y=Math.atan2(ex,ez);const ph=u.frz?0:Math.sin(now/180+e.id)*.7;u.L.forEach((q,i)=>q.rotation.x=i%2?-ph:ph)}
@@ -925,7 +1030,7 @@ function update(dt,now){
   for(const e of E.slice())if(Math.abs(e.position.x-g.position.x)<hx+.3&&Math.abs(e.position.z-g.position.z)<hz+.3)if(e.userData.boss){if(now>(e.userData.rc||0)){e.userData.rc=now+800;hitE(e,4,now)}}else kill(e,50)}
  dmo=Math.max(0,dmo-dt*1.5);$('dm').style.opacity=dmo;
  if(pb>=0){const H=HL[pb];inL.position.set(H.x,H.h-.6,H.z);inL.intensity=1.6}else inL.intensity=0;
- jobUpd(now);hudUpd(now);fleeUpd(dt,now);aniUpd(dt,now);cullUpd(now);sayUpd(now);if(mis){mis.mk.position.y=2.9+Math.sin(now/250)*.2;mis.mk.rotation.y+=dt*2}if(PCARS.length){const f=(now/250|0)%2;PCARS.forEach(g=>{g.children[g.children.length-4].visible=!!f;g.children[g.children.length-3].visible=!f})}
+ jobUpd(now);hudUpd(now);robUpd(dt,now,pb);callUpd(now);waterUpd(dt);gymUpd(now);fleeUpd(dt,now);aniUpd(dt,now);cullUpd(now);sayUpd(now);if(mis){mis.mk.position.y=2.9+Math.sin(now/250)*.2;mis.mk.rotation.y+=dt*2}if(PCARS.length){const f=(now/250|0)%2;PCARS.forEach(p=>{const g=p.g;g.children[g.children.length-4].visible=!!f;g.children[g.children.length-3].visible=!f})}
  navUpd();act=findAct();const lb=act?act.l:'';if(lb!==tb.dataset.l){tb.dataset.l=lb;tb.textContent=lb;tb.style.display=lb?'block':'none'}
  if(now>mmT){mmT=now+120;drawMM(now);$('sw').style.display=inv.length>1&&!drv?'block':'none'}
 }

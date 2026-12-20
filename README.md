@@ -24,6 +24,9 @@ Každá změna ve větvi `main` je za 1–2 minuty online.
 - **Banka**: vykradení přivolá policii, za její poražení +20 coinů. Auta v provozu hráče jen odhodí, život neberou.
 - **Army shop**: 18 zbraní. **Autorádio** se 3 vlastními písničkami (syntezátor).
 - **Obloha**: přechody barev, slunce, měsíc, hvězdy jen v noci, mraky.
+- **Policie** po vykradení banky honí hráče po celé mapě (auta i pěšáci, 3 vlny posil); schovat se jde v Úkrytu nebo doma.
+- **Telefony** (oprava telefonu prstem, koupě mobilu – šéfové volají s prací) a **Květinářství** (rozvoz květin).
+- **Můj dům** u parku: postel (přeskočí noc), sprcha s vodou, posilovna (síla = víc života), parkoviště.
 
 ## Grafika
 - **Hlavní hra** má realistickou grafiku: textury Poly Haven (CC0) ve složce `assets/tex/`, odrazy oblohy, 3D modely zbraní s rukama, tvarovaná auta, automatickou kvalitu (Auto / Nízká / Střední / Vysoká).
