@@ -30,6 +30,8 @@ Každá změna ve větvi `main` je za 1–2 minuty online.
 - **v4 – velká mapa**: město je 3× delší (sever–jih). Na severu **les** s ohništěm, **rozhlednou** a srnkami, na jihu **velký park s jezerem**, **kemp** se stany a karavany a další rodinné domy.
 - **Rozhledna** v lese: dole tlačítko VYLÉZT NA ROZHLEDNU (výstup po točitých schodech), nahoře výhled na celé město, DALEKOHLED přiblíží, uprostřed SLÉZT DOLŮ.
 - **Sprcha s animací**: ZAPNOUT SPRCHU → OSPRCHOVAT SE (postavička se sama umyje, pěna, pak vyleze). Po 3 dnech a 3 nocích bez sprchy hra napíše „Musíš se osprchovat!“, kolem tebe je zelený smrad, lidé říkají „Fuj“ a navigace tě vede domů.
+- **Práce s nákladákem**: Sklad Arena (na okraji lesa u severní silnice). PRÁCE: ROZVOZ NÁKLADÁKEM → navigace k obchodu → VYSKLÁDAT (postavička 20 s sama nosí bedny na hromadu) → prodavač poděkuje a zaplatí 15 ● → nákladák sám odjede po silnicích do skladu a zaparkuje.
+- **Místa na procházku**: Naučná stezka v lese (5 cedulí o zvířatech, za přečtení coiny), Studánka (napít se = plný život), Lanová lávka mezi stromy (postavička sama vyleze a přejde), Ptačí pozorovatelna u jezera (dalekohled na labutě).
 - **Jezero**: 3 mola, 6 lodí k řízení (motorové čluny, rychlý člun, šlapadlo, plachetnice, vodní skútr) a 3 projížďkové lodě s kapitánem; labutě a kachny.
 - **Plavání**: do jezera se dá skočit, SKOK = plavat nahoru, koukni dolů a jdi = potápění. Pod vodou ukazatel dechu – po 15 s se utopíš.
 - **Pohledy** (tlačítko POHLED / klávesa V): očima, zezadu (celá postavička), zepředu (obličej).
