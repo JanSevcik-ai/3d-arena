@@ -399,7 +399,7 @@ function smoke(){const m=new THREE.Mesh(sphG,new THREE.MeshBasicMaterial({color:
 const GMOD=[];let swT=0,rlA=0,muz=0;
 
 // kolize: zdi, budovy, sloupy, zdi budov s interiérem a nízké překážky (ty jde přeskočit)
-const blk0=(x,z,y=0)=>x<BX0+1.5||x>BX1-1.5||Math.abs(z)>BZ-1.5||P.some(p=>Math.hypot(x-p[0],z-p[1])<1.7)||B.some(b=>Math.abs(x-b[0])<b[2]/2+.6&&Math.abs(z-b[1])<b[3]/2+.6)||WL.some(w=>Math.abs(x-w[0])<w[2]+.45&&Math.abs(z-w[1])<w[3]+.45)||Q.some(q=>!q.off&&q[4]>y+.35&&Math.abs(x-q[0])<q[2]+.6&&Math.abs(z-q[1])<q[3]+.6)||ftHit(x,z);
+const blk0=(x,z,y=0)=>x<BX0+1.5||x>BX1-1.5||Math.abs(z)>BZ-1.5||P.some(p=>Math.hypot(x-p[0],z-p[1])<1.7)||B.some(b=>!(y>b[4]-.5)&&Math.abs(x-b[0])<b[2]/2+.6&&Math.abs(z-b[1])<b[3]/2+.6)||WL.some(w=>Math.abs(x-w[0])<w[2]+.45&&Math.abs(z-w[1])<w[3]+.45)||Q.some(q=>!q.off&&q[4]>y+.35&&Math.abs(x-q[0])<q[2]+.6&&Math.abs(z-q[1])<q[3]+.6)||ftHit(x,z);
 const blocked=(x,z,y=0)=>blk0(x,z,y)||inWater(x,z);
 function inWater(x,z){return PNDS.some(([a,b,rx,rz])=>((x-a)/(rx-.9))**2+((z-b)/(rz-.9))**2<1)&&!DOCKS.some(d=>Math.abs(x-d[0])<d[2]&&Math.abs(z-d[1])<d[3])}
 function groundAt(x,z,y){let g=0;for(const q of Q)if(!q.off&&q[4]<=y+.35&&q[4]>g&&Math.abs(x-q[0])<q[2]+.6&&Math.abs(z-q[1])<q[3]+.6)g=q[4];return g}
@@ -680,6 +680,7 @@ function drive(dt,now,mx,mz,l){const c=drv,g=c.g,tr=c.moto?3.6:2.8;let ts=0,df=0
 function findAct(){const pb=hallAt(pl.x,pl.z),dd=(a,b)=>Math.hypot(a-pl.x,b-pl.z);
  if(mis&&dd(mis.d.x,mis.d.z)<(drv?5:2.8))return{t:'give',l:'PŘEDAT: '+mis.item};
  if(drv)return{t:'exit',l:'VYSTOUPIT'};
+ if(climb)return null;if(pb<0){const tw=dd(TOWER.x,TOWER.z);if(pl.y>9)return tw<.7?{t:'twdown',l:'SLÉZT DOLŮ'}:{t:'zoom',l:zoomOn?'ODLOŽIT DALEKOHLED':'DALEKOHLED'};if(tw<4.2&&pl.y<1)return{t:'twup',l:'VYLÉZT NA ROZHLEDNU'}}
  if(job&&job.cust&&pb===0&&dd(...HL[0].K)<3.4)return{t:'serve',l:'OBSLOUŽIT ZÁKAZNÍKA'};
  if(pb>=0){const H=HL[pb];if(dd(...H.in)<2.3)return{t:'out',H,l:'VYJÍT VEN'};if(H.kind==='home'){if(dd(...H.bed)<2)return{t:'sleep',l:'SPÁT'};if(dd(...H.shower)<1.9)return{t:'shower',l:showerOn?'VYPNOUT SPRCHU':'ZAPNOUT SPRCHU'};if(!gym&&dd(...H.gym)<2.2)return{t:'gym',l:'POSILOVAT'}}if(H.K&&dd(...H.K)<3)return{t:'shop',H,l:'NAKUPOVAT'}}
  else for(const H of HL)if(dd(...H.out)<2.4)return{t:'in',H,l:'VSTOUPIT: '+H.n.toUpperCase()};
@@ -693,7 +694,7 @@ function findAct(){const pb=hallAt(pl.x,pl.z),dd=(a,b)=>Math.hypot(a-pl.x,b-pl.z
 function doAct(){if(!playing||menu||!act)return;const a=act,H=a.H;
  if(a.t==='in'){pl.x=H.in[0];pl.z=H.in[1];pl.y=0;yaw=H.nz>0?0:Math.PI;pitch=0;snd(330,.15,'sine')}
  else if(a.t==='out'){pl.x=H.out[0];pl.z=H.out[1];pl.y=0;yaw=H.nz>0?Math.PI:0;pitch=0;snd(330,.15,'sine')}
- else if(a.t==='shop')openShop(H);else if(a.t==='pick')take(a.p);else if(a.t==='bin')search(a.b);else if(a.t==='car')enterCar(a.c);else if(a.t==='exit')exitCar();else if(a.t==='give')misDone();else if(a.t==='serve')serve();else if(a.t==='talk')talkTo(a.g);else if(a.t==='rob')robStart();else if(a.t==='steal')steal(a.c);else if(a.t==='sleep')sleep();else if(a.t==='shower')showerToggle();else if(a.t==='gym')gymStart();act=null}
+ else if(a.t==='shop')openShop(H);else if(a.t==='pick')take(a.p);else if(a.t==='bin')search(a.b);else if(a.t==='car')enterCar(a.c);else if(a.t==='exit')exitCar();else if(a.t==='twup')climbStart(1);else if(a.t==='twdown'){setZoom(0);climbStart(-1)}else if(a.t==='zoom')setZoom(!zoomOn);else if(a.t==='give')misDone();else if(a.t==='serve')serve();else if(a.t==='talk')talkTo(a.g);else if(a.t==='rob')robStart();else if(a.t==='steal')steal(a.c);else if(a.t==='sleep')sleep();else if(a.t==='shower')showerToggle();else if(a.t==='gym')gymStart();act=null}
 tb.onpointerdown=e=>{e.stopPropagation();doAct()};
 function toggleFast(){fast=!fast;$('sp').classList.toggle('on',fast);snd(fast?800:400,.1,'sine',.05)}
 function switchW(){if(inv.length>1){selW((ci+1)%inv.length);snd(600,.06,'sine',.04)}}
@@ -1028,7 +1029,7 @@ flat(188,44,M_GR,48,-120,.024,4);strip(8,-120,88,-120,2.4,M_GV);strip(-44,-120,-
 // rozhledna
 {const rx=120,rz=-120,H_=11;[[-1.4,-1.4],[1.4,-1.4],[-1.4,1.4],[1.4,1.4]].forEach(([a,b])=>sPut(new THREE.CylinderGeometry(.16,.22,H_,8),M_DR,rx+a,H_/2,rz+b,0,{occ:true}));
  for(let k=1;k<5;k++)sBox(3.2,.12,.12,M_DR,rx,k*2.4,rz-1.4),sBox(.12,.12,3.2,M_DR,rx-1.4,k*2.4,rz);sBox(4.2,.25,4.2,M_DR,rx,H_,rz,0,{occ:true});[[0,-2],[0,2],[-2,0],[2,0]].forEach(([a,b])=>sBox(a?.1:4.2,1,b?.1:4.2,M_DR,rx+a,H_+.6,rz+b));
- sPut(new THREE.ConeGeometry(3.4,2.4,4).rotateY(Math.PI/4),M_RF,rx,H_+2.6,rz);for(let k=0;k<18;k++){const a=k*.7;sBox(1,.08,.35,M_DR,rx+Math.cos(a)*.9,.4+k*.58,rz+Math.sin(a)*.9,-a)}B.push([rx,rz,3.2,3.2,12]);AR.push({x0:rx-3,z0:rz-3,x1:rx+3,z1:rz+3,c:'#7a5a3a',l:'Rozhledna'})}
+ sPut(new THREE.ConeGeometry(3.4,2.4,4).rotateY(Math.PI/4),M_RF,rx,H_+3.5,rz);[[-1.95,-1.95],[1.95,-1.95],[-1.95,1.95],[1.95,1.95]].forEach(([a,b])=>sCyl(.08,.08,2.3,M_DR,rx+a,H_+1.2,rz+b,null,6));sBox(1.2,.04,1.2,M_BW,rx,H_+.14,rz);Q.push([rx,rz,2.05,2.05,H_+.125],[rx,rz-2,2.1,.05,H_+3],[rx,rz+2,2.1,.05,H_+3],[rx-2,rz,.05,2.1,H_+3],[rx+2,rz,.05,2.1,H_+3]);for(let k=0;k<18;k++){const a=k*.7;sBox(1,.08,.35,M_DR,rx+Math.cos(a)*.9,.4+k*.58,rz+Math.sin(a)*.9,-a)}B.push([rx,rz,3.2,3.2,11]);AR.push({x0:rx-3,z0:rz-3,x1:rx+3,z1:rz+3,c:'#7a5a3a',l:'Rozhledna'})}
 // --- KEMP (jihovýchod) ---
 AR.push({x0:100,z0:98,x1:142,z1:140,c:'#567a3c',l:'Kemp'});flat(42,42,M_GR,121,119,.024,4);
 {const tc=[0xe74c3c,0x2d6cdf,0xf1c40f,0x27ae60,0xff8c42];[[106,104],[114,104],[106,114],[136,106],[136,116],[106,132],[116,134]].forEach(([x,z],i)=>{const sh=new THREE.Shape();sh.moveTo(-1.4,0);sh.lineTo(1.4,0);sh.lineTo(0,1.7);sh.closePath();const tg=new THREE.ExtrudeGeometry(sh,{depth:2.8,bevelEnabled:false});tg.translate(0,0,-1.4);sPut(tg,new THREE.MeshLambertMaterial({color:tc[i%5],roughness:.8}),x,0,z,i*.7,{occ:true});B.push([x,z,2.6,2.6,1.7])});
@@ -1046,6 +1047,13 @@ function refuel(){const c=drv;if(!c||c.nofuel)return;if(c.fuel>=99){ban('Nádrž
  if(coins<2){ban('Na benzín potřebuješ 2 coiny',1800);return}coins-=2;c.fuel=100;c.empt=0;upd();snd(700,.15,'sine',.06);setTimeout(()=>snd(900,.15,'sine',.06),150);ban(nearPump()?'Natankováno! −2 coiny':'Přivezli kanystr – natankováno! −2 coiny',1800)}
 function fuelUI(){const g=$('fg'),b=$('fu'),on=!!(drv&&!drv.nofuel),f=on?Math.ceil(drv.fuel==null?100:drv.fuel):0,show=on&&(f<=0||(nearPump()&&f<99)),k=on+'|'+f+'|'+show;if(g.dataset.k===k)return;g.dataset.k=k;
  g.style.display=on?'block':'none';b.style.display=show?'block':'none';if(on){g.firstChild.textContent=(f<=0?'⛽ Došel benzín!':'⛽ Benzín '+f+' %');g.lastChild.style.width=f+'%';g.className=f<20?'low':''}}
+// rozhledna: výstup a sestup po točitých schodech, nahoře dalekohled
+const TOWER={x:120,z:-120,h:11};let climb=null,zoomOn=false;
+function setZoom(on){zoomOn=!!on;C.fov=on?26:75;C.updateProjectionMatrix();if(on)ban('Dalekohled – rozhlížej se',1200)}
+function climbStart(d){climb={t0:performance.now(),d};snd(d>0?400:300,.2,'sine',.05);if(d>0)ban('Lezeš na rozhlednu…',1500)}
+function climbUpd(now){if(!climb)return;let k=Math.min(1,(now-climb.t0)/4000);if(climb.d<0)k=1-k;const a=k*12.6,T=TOWER;
+ pl.x=T.x+Math.cos(a)*.9;pl.z=T.z+Math.sin(a)*.9;pl.y=.05+k*(T.h+.075);vy=0;yaw=Math.atan2(Math.sin(a),-Math.cos(a))+(climb.d<0?Math.PI:0);
+ const end=climb.d>0?k>=1:k<=0;if(end){const up=climb.d>0;climb=null;if(up){pl.x=T.x;pl.z=T.z+1.15;pl.y=T.h+.125;ban('Jsi nahoře! Rozhlédni se – DALEKOHLED přiblíží',2600)}else{pl.x=T.x;pl.z=T.z+3.4;pl.y=0;yaw=Math.PI}}}
 // jízda po zadním kole na motorce (10 s)
 let whT=0;function wheelie(){const n=performance.now();if(!drv||!drv.moto||n<whT+1500)return;whT=n+10000;ban('Jízda po zadním kole! 10 s',1400);snd(220,.35,'sawtooth',.07)}
 function wheelUI(now){const b=$('wb'),on=!!(drv&&drv.moto),t=on&&whT>now?'ZADNÍ KOLO '+Math.ceil((whT-now)/1000)+' s':'ZADNÍ KOLO';if(b.dataset.s!==(on+t)){b.dataset.s=on+t;b.style.display=on?'block':'none';b.textContent=t;b.className='hb'+(whT>now?' on':'')}if(!on)whT=0}
@@ -1116,7 +1124,8 @@ function tod(dt){TT=(TT+dt/240)%1;const ph=TT*6.2832,sh=Math.sin(ph),d=Math.min(
  const ps=LP.map(p=>[(p[0]-pl.x)**2+(p[1]-pl.z)**2,p]).sort((a,b)=>a[0]-b[0]);lampPts.forEach((l,i)=>{l.position.set(ps[i][1][0],5.2,ps[i][1][1]);l.intensity=n*1.6});
  const ic=d>.5?'☀':'🌙';if(tod.i!==ic){tod.i=ic;$('tm').textContent=ic}}
 function update(dt,now){
- let f=-jv.y+(keys.w?1:0)-(keys.s?1:0),s=jv.x+(keys.d?1:0)-(keys.a?1:0);
+ climbUpd(now);if(zoomOn&&(pl.y<9||drv))setZoom(0);
+ let f=climb?0:-jv.y+(keys.w?1:0)-(keys.s?1:0),s=climb?0:jv.x+(keys.d?1:0)-(keys.a?1:0);
  const l=Math.hypot(f,s);if(l>1){f/=l;s/=l}
  const mx=-Math.sin(yaw)*f+Math.cos(yaw)*s,mz=-Math.cos(yaw)*f-Math.sin(yaw)*s;
  if(drv)drive(dt,now,mx,mz,Math.min(1,l));
@@ -1166,7 +1175,7 @@ function update(dt,now){
   for(const e of E.slice())if(Math.abs(e.position.x-g.position.x)<hx+.3&&Math.abs(e.position.z-g.position.z)<hz+.3)if(e.userData.boss){if(now>(e.userData.rc||0)){e.userData.rc=now+800;hitE(e,4,now)}}else kill(e,50)}
  dmo=Math.max(0,dmo-dt*1.5);$('dm').style.opacity=dmo;
  if(pb>=0){const H=HL[pb];inL.position.set(H.x,H.h-.6,H.z);inL.intensity=1.6}else inL.intensity=0;
- jobUpd(now);hudUpd(now);robUpd(dt,now,pb);callUpd(now);waterUpd(dt);gymUpd(now);fleeUpd(dt,now);aniUpd(dt,now);boatAI(dt,now);fireUpd(now);gun.visible=!drv&&!gym&&!swim&&view===0;wheelUI(now);fuelUI();{const u=!drv&&C.position.y<.04&&inWater(C.position.x,C.position.z);$('uw').style.display=u?'block':'none'}if(drv)ME.g.visible=false;cullUpd(now);sayUpd(now);if(mis){mis.mk.position.y=2.9+Math.sin(now/250)*.2;mis.mk.rotation.y+=dt*2}if(PCARS.length){const f=(now/250|0)%2;PCARS.forEach(p=>{const g=p.g;g.children[g.children.length-4].visible=!!f;g.children[g.children.length-3].visible=!f})}
+ jobUpd(now);hudUpd(now);robUpd(dt,now,pb);callUpd(now);waterUpd(dt);gymUpd(now);fleeUpd(dt,now);aniUpd(dt,now);boatAI(dt,now);fireUpd(now);gun.visible=!drv&&!gym&&!swim&&!zoomOn&&!climb&&view===0;wheelUI(now);fuelUI();{const u=!drv&&C.position.y<.04&&inWater(C.position.x,C.position.z);$('uw').style.display=u?'block':'none'}if(drv)ME.g.visible=false;cullUpd(now);sayUpd(now);if(mis){mis.mk.position.y=2.9+Math.sin(now/250)*.2;mis.mk.rotation.y+=dt*2}if(PCARS.length){const f=(now/250|0)%2;PCARS.forEach(p=>{const g=p.g;g.children[g.children.length-4].visible=!!f;g.children[g.children.length-3].visible=!f})}
  navUpd();act=findAct();const lb=act?act.l:'';if(lb!==tb.dataset.l){tb.dataset.l=lb;tb.textContent=lb;tb.style.display=lb?'block':'none'}
  if(now>mmT){mmT=now+120;drawMM(now);$('sw').style.display=inv.length>1&&!drv?'block':'none'}
 }
