@@ -29,6 +29,7 @@ Každá změna ve větvi `main` je za 1–2 minuty online.
 - **Můj dům** u parku: postel (přeskočí noc), sprcha s vodou, posilovna (síla = víc života), parkoviště.
 - **v4 – velká mapa**: město je 3× delší (sever–jih). Na severu **les** s ohništěm, **rozhlednou** a srnkami, na jihu **velký park s jezerem**, **kemp** se stany a karavany a další rodinné domy.
 - **Rozhledna** v lese: dole tlačítko VYLÉZT NA ROZHLEDNU (výstup po točitých schodech), nahoře výhled na celé město, DALEKOHLED přiblíží, uprostřed SLÉZT DOLŮ.
+- **Sprcha s animací**: ZAPNOUT SPRCHU → OSPRCHOVAT SE (postavička se sama umyje, pěna, pak vyleze). Po 3 dnech a 3 nocích bez sprchy hra napíše „Musíš se osprchovat!“, kolem tebe je zelený smrad, lidé říkají „Fuj“ a navigace tě vede domů.
 - **Jezero**: 3 mola, 6 lodí k řízení (motorové čluny, rychlý člun, šlapadlo, plachetnice, vodní skútr) a 3 projížďkové lodě s kapitánem; labutě a kachny.
 - **Plavání**: do jezera se dá skočit, SKOK = plavat nahoru, koukni dolů a jdi = potápění. Pod vodou ukazatel dechu – po 15 s se utopíš.
 - **Pohledy** (tlačítko POHLED / klávesa V): očima, zezadu (celá postavička), zepředu (obličej).
