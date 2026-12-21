@@ -22,16 +22,25 @@ Každá změna ve větvi `main` je za 1–2 minuty online.
 - **Práce v pizzerii** (1 coin/min + spropitné), **rozvozové mise** (pizza, nákupy) s dodávkami.
 - **Motorohlík**: 4 motorky na prodej. **Auta**: sedan, hatchback, SUV, taxi, sporťáky; auta z provozu jdou ukrást.
 - **Banka**: vykradení přivolá policii, za její poražení +20 coinů. Auta v provozu hráče jen odhodí, život neberou.
-- **Army shop**: 18 zbraní. **Autorádio** se 3 vlastními písničkami (syntezátor).
+- **Army shop**: 18 zbraní. **Autorádio** se 7 vlastními písničkami (syntezátor).
 - **Obloha**: přechody barev, slunce, měsíc, hvězdy jen v noci, mraky.
 - **Policie** po vykradení banky honí hráče po celé mapě (auta i pěšáci, 3 vlny posil); schovat se jde v Úkrytu nebo doma.
 - **Telefony** (oprava telefonu prstem, koupě mobilu – šéfové volají s prací) a **Květinářství** (rozvoz květin).
 - **Můj dům** u parku: postel (přeskočí noc), sprcha s vodou, posilovna (síla = víc života), parkoviště.
+- **v4 – velká mapa**: město je 3× delší (sever–jih). Na severu **les** s ohništěm, **rozhlednou** a srnkami, na jihu **velký park s jezerem**, **kemp** se stany a karavany a další rodinné domy.
+- **Jezero**: 3 mola, 6 lodí k řízení (motorové čluny, rychlý člun, šlapadlo, plachetnice, vodní skútr) a 3 projížďkové lodě s kapitánem; labutě a kachny.
+- **Plavání**: do jezera se dá skočit, SKOK = plavat nahoru, koukni dolů a jdi = potápění. Pod vodou ukazatel dechu – po 15 s se utopíš.
+- **Pohledy** (tlačítko POHLED / klávesa V): očima, zezadu (celá postavička), zepředu (obličej).
+- **Motorka**: tlačítko ZADNÍ KOLO (klávesa G) – 10 s jízdy po zadním kole.
+- **Benzín**: při jízdě ukazatel nádrže. Natankovat za 2 coiny jde na Benzince (klávesa B / tlačítko TANKOVAT), a když dojde jinde, přivezou kanystr (taky 2 coiny). Šlapadlo a plachetnice jedou bez benzínu.
+- **Výbuchy aut**: raketomet, granátomet a plazmový kanón auto v provozu (i policejní) zničí – výbuch, kouř a auto zmizí. Pistole auto nezničí.
+- **Rádio**: 7 vlastních písniček. **Banka je lehčí** (méně policistů, slabší střelba, schovat se stačí 4 s).
+- **Hezčí lidé** (účesy, brýle, vousy, batohy, sukně, bundy, oči s bělmem) a **auta** (kola s paprsky, maska chladiče, měkký stín pod autem).
 
 ## Grafika
 - **Hlavní hra** má realistickou grafiku: textury Poly Haven (CC0) ve složce `assets/tex/`, odrazy oblohy, 3D modely zbraní s rukama, tvarovaná auta, automatickou kvalitu (Auto / Nízká / Střední / Vysoká).
 - `verze/v2-jednoducha-grafika.html` – stejná hra s jednoduchou grafikou pro slabé telefony.
-- Srovnání: `verze/srovnani-realismus.jpg`, zbraně: `verze/zbrane-realismus.jpg`.
+- Srovnání: `verze/srovnani-realismus.jpg`, zbraně: `verze/zbrane-realismus.jpg`, novinky v4: `verze/novinky-v4.jpg`.
 
 ## Plán (zaparkováno)
 - **Multiplayer – fáze 1 „Město kamarádů“:** jméno hráče na začátku, kód místnosti, hráči se ve městě vidí (jmenovky, auta). Bez chatu. Technicky Firebase Realtime Database (bezplatný tarif).
