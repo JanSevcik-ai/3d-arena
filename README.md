@@ -37,6 +37,8 @@ Každá změna ve větvi `main` je za 1–2 minuty online.
 - **Navigace s modrou trasou**: po zvolení cíle se v malé i velké mapě nakreslí modrá čára po silnicích až do cíle; když sjedeš z trasy, přepočítá se („Přepočítávám trasu…“).
 - **Ptačí rybník** (mapa rozšířená o dalších 48 m na východ): dřevěná lávka přes rybník (PŘEJÍT LÁVKU), uprostřed NAKRMIT PTÁČKA – ptáček přiletí, krouží, sedne na ruku a zobe (kamera z boku). Kachny a labuť.
 - **Krmení ve Zverimexu** (pro ptáčky, psy, kočky, králíky). Mazlíčka je potřeba krmit: po 1 dni má hlad, po 2 dnech a 2 nocích „Běž nakrmit mazlíčka, nebo ti do večera umře!“, jinak večer umře a je potřeba koupit nového.
+- **Módní butik**: 32 kusů oblečení (trička, mikiny, bundy, kalhoty, boty, kšiltovky, kulichy, brýle, batohy). Co koupíš, máš hned na sobě (vidět v pohledu zezadu / zepředu), věci ve skříni jde znovu obléknout nebo sundat; ukládá se.
+- **CD Shop**: 26 cédéček s vlastními písničkami (syntezátor), poslechový koutek na vyzkoušení. **Přehrávač CD doma** – pusť si koupená cédéčka.
 - **Jezero**: 3 mola, 6 lodí k řízení (motorové čluny, rychlý člun, šlapadlo, plachetnice, vodní skútr) a 3 projížďkové lodě s kapitánem; labutě a kachny.
 - **Plavání**: do jezera se dá skočit, SKOK = plavat nahoru, koukni dolů a jdi = potápění. Pod vodou ukazatel dechu – po 15 s se utopíš.
 - **Pohledy** (tlačítko POHLED / klávesa V): očima, zezadu (celá postavička), zepředu (obličej).
