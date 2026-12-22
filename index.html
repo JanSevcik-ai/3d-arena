@@ -1156,12 +1156,13 @@ function tjUpd(now,dt){if(!tj)return;CARRY.visible=false;
   const mv=Math.hypot(x-pl.x,z-pl.z);if(mv>.01){yaw+=angD(Math.atan2(x-pl.x,z-pl.z)+Math.PI,yaw)*.3;autoWalk=true}pl.x=x;pl.z=z;pl.y=0;vy=0;CARRY.visible=car}
  else if(tj.stage==='thx'){if(now-tj.t1>2600){tj.stage='auto';enterCar(TRUCK);autoStart(TPARK);ban('Nákladák jede sám zpátky do skladu…',2200)}}}
 // automatická jízda po silnicích (okruh + hlavní silnice)
-function roadRoute(x0,z0,x1,z1){const RV=[RX0,0,R2,RX1],RH=[-RZ,0,RZ],snap=(x,z)=>{let b=null;RV.forEach(v=>{const zz=Math.max(-RZ,Math.min(RZ,z)),d=Math.hypot(x-v,z-zz);if(!b||d<b.d)b={d,x:v,z:zz}});RH.forEach(h=>{const xx=Math.max(RX0,Math.min(RX1,x)),d=Math.hypot(x-xx,z-h);if(!b||d<b.d)b={d,x:xx,z:h}});return b};
- const Sn=snap(x0,z0),En=snap(x1,z1),N=[Sn,En];RV.forEach(v=>RH.forEach(h=>N.push({x:v,z:h})));const adj=N.map(()=>[]);
- RV.forEach(v=>{const on=N.map((n,i)=>i).filter(i=>N[i].x===v).sort((a,b)=>N[a].z-N[b].z);for(let k=0;k<on.length-1;k++){const a=on[k],b=on[k+1],w=Math.abs(N[a].z-N[b].z);adj[a].push([b,w]);adj[b].push([a,w])}});
- RH.forEach(h=>{const on=N.map((n,i)=>i).filter(i=>N[i].z===h).sort((a,b)=>N[a].x-N[b].x);for(let k=0;k<on.length-1;k++){const a=on[k],b=on[k+1],w=Math.abs(N[a].x-N[b].x);adj[a].push([b,w]);adj[b].push([a,w])}});
+function roadRoute(x0,z0,x1,z1){const RV=[RX0,0,R2,RX1],RH=[-RZ,0,RZ],N=[{x:x0,z:z0,v:1},{x:x1,z:z1,v:1}],adj=[[],[]],add=n=>{N.push(n);adj.push([]);return N.length-1},link=(a,b,w)=>{adj[a].push([b,w]);adj[b].push([a,w])};
+ RV.forEach(v=>RH.forEach(h=>add({x:v,z:h})));
+ [[x0,z0,0],[x1,z1,1]].forEach(([x,z,o])=>{RV.forEach(v=>{const zz=Math.max(-RZ,Math.min(RZ,z));link(o,add({x:v,z:zz}),Math.hypot(x-v,z-zz)*4)});RH.forEach(h=>{const xx=Math.max(RX0,Math.min(RX1,x));link(o,add({x:xx,z:h}),Math.hypot(x-xx,z-h)*4)})});
+ const idx=N.map((n,i)=>i).filter(i=>!N[i].v);RV.forEach(v=>{const on=idx.filter(i=>N[i].x===v).sort((a,b)=>N[a].z-N[b].z);for(let k=0;k<on.length-1;k++)link(on[k],on[k+1],Math.abs(N[on[k]].z-N[on[k+1]].z))});
+ RH.forEach(h=>{const on=idx.filter(i=>N[i].z===h).sort((a,b)=>N[a].x-N[b].x);for(let k=0;k<on.length-1;k++)link(on[k],on[k+1],Math.abs(N[on[k]].x-N[on[k+1]].x))});
  const D=N.map(()=>1e9),Pv=N.map(()=>-1),done=N.map(()=>0);D[0]=0;for(;;){let u=-1;N.forEach((n,i)=>{if(!done[i]&&(u<0||D[i]<D[u]))u=i});if(u<0||D[u]>=1e9)break;done[u]=1;adj[u].forEach(([v,w])=>{if(D[u]+w<D[v]){D[v]=D[u]+w;Pv[v]=u}})}
- const P=[];for(let i=1;i>=0;i=Pv[i]){P.unshift([N[i].x,N[i].z]);if(i===0)break}return[[x0,z0],...P,[x1,z1]]}
+ const P=[];for(let i=1;i>=0;i=Pv[i]){P.unshift([N[i].x,N[i].z]);if(i===0)break}return P.filter((q,i)=>i===0||Math.hypot(q[0]-P[i-1][0],q[1]-P[i-1][1])>.3)}
 function autoStart(park){const g=TRUCK.g,R=roadRoute(g.position.x,g.position.z,park[0],park[1]),seg=[];
  for(let i=0;i<R.length-1;i++){const[a,b]=[R[i],R[i+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.5)continue;const fx=(b[0]-a[0])/L,fz=(b[1]-a[1])/L,road=i>0&&i<R.length-2,o=road?1.25:0;seg.push({a:[a[0]-fz*o,a[1]+fx*o],b:[b[0]-fz*o,b[1]+fx*o],L,sp:road?22:7,r:Math.atan2(fx,fz)})}
  auto={seg,i:0,s:0,park}}
@@ -1209,8 +1210,20 @@ function drawMM(now){oX=Math.max(0,Math.min(BX1-BX0-MMW,pl.x-BX0-MMW/2));oZ=Math
  E.forEach(e=>{const u=e.userData,b=u.boss;mg.fillStyle=u.pol?'#4d8dff':b?'#ff4dd2':'#ff3b3b';mg.fillRect(mX(e.position.x)-(b?3:1.5),mZ(e.position.z)-(b?3:1.5),b?6:3,b?6:3)});
  if(navT>=0){const H=HL[navT],k2=.5+.5*Math.sin(now/200);mg.strokeStyle='rgba(255,216,77,'+(.5+.5*k2)+')';mg.lineWidth=2;mg.strokeRect(mX(H.x0)-2,mZ(H.z0)-2,(H.x1-H.x0)+4,(H.z1-H.z0)+4)}
  if(mis){mg.fillStyle='#ffd84d';mg.strokeStyle='#000';mg.lineWidth=1;mg.beginPath();mg.arc(Math.max(4,Math.min(MMW-4,mX(mis.d.x))),Math.max(4,Math.min(MMH-4,mZ(mis.d.z))),3.5+Math.sin(now/150),0,7);mg.fill();mg.stroke()}
- const px=mX(pl.x),pz=mZ(pl.z),fx2=-Math.sin(yaw),fz=-Math.cos(yaw);mg.fillStyle='#fff';mg.beginPath();mg.moveTo(px+fx2*5,pz+fz*5);mg.lineTo(px-fx2*3+fz*3,pz-fz*3-fx2*3);mg.lineTo(px-fx2*3-fz*3,pz-fz*3+fx2*3);mg.fill();
+ drawRoute(mg,mX,mZ,2.2);const px=mX(pl.x),pz=mZ(pl.z),fx2=-Math.sin(yaw),fz=-Math.cos(yaw);mg.fillStyle='#fff';mg.beginPath();mg.moveTo(px+fx2*5,pz+fz*5);mg.lineTo(px-fx2*3+fz*3,pz-fz*3-fx2*3);mg.lineTo(px-fx2*3-fz*3,pz-fz*3+fx2*3);mg.fill();
  mg.font='bold 8px sans-serif';mg.fillStyle='#ffffffb0';mg.textAlign='right';mg.fillText('MAPA ⤢',MMW-3,MMH-3)}
+// modrá trasa navigace po silnicích (přepočítá se, když sjedeš z cesty)
+let NR=null,nrT=0,nrBan=0;
+function navTarget(){if(mis)return{k:'m'+mis.d.n,p:[mis.d.x,mis.d.z]};if(navT>=0){const H=HL[navT];return{k:'h'+navT,p:H.out,inn:H.in}}return null}
+function segDist(px,pz,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((px-a[0])*dx+(pz-a[1])*dz)/L));return{d:Math.hypot(px-a[0]-dx*t,pz-a[1]-dz*t),t}}
+function routeFrom(T){const[x,z]=T.p;let R=Math.hypot(x-pl.x,z-pl.z)<28?[[pl.x,pl.z],[x,z]]:roadRoute(pl.x,pl.z,x,z);R=R.filter((q,i)=>i===0||Math.hypot(q[0]-R[i-1][0],q[1]-R[i-1][1])>.3);if(T.inn)R.push(T.inn);return R}
+function navRouteUpd(now){if(now<nrT)return;nrT=now+300;const T=navTarget();if(!T){NR=null;return}
+ if(!NR||NR.k!==T.k){NR={k:T.k,pts:routeFrom(T)};return}let best=1e9;for(let i=0;i<NR.pts.length-1;i++)best=Math.min(best,segDist(pl.x,pl.z,NR.pts[i],NR.pts[i+1]).d);
+ if(best>11){NR.pts=routeFrom(T);if(now>nrBan){nrBan=now+4000;ban('Přepočítávám trasu…',1200)}}}
+function drawRoute(g,X,Z,w){if(!NR)return;const P=NR.pts;let bi=0,bd=1e9,bt=0;for(let i=0;i<P.length-1;i++){const r=segDist(pl.x,pl.z,P[i],P[i+1]);if(r.d<bd){bd=r.d;bi=i;bt=r.t}}
+ const a=P[bi],b=P[bi+1],st=[a[0]+(b[0]-a[0])*bt,a[1]+(b[1]-a[1])*bt],L=[[pl.x,pl.z],st,...P.slice(bi+1)];g.lineJoin='round';g.lineCap='round';
+ [[w+1.6,'rgba(255,255,255,.85)'],[w,'#1e7bff']].forEach(([lw,c])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();L.forEach((q,i)=>i?g.lineTo(X(q[0]),Z(q[1])):g.moveTo(X(q[0]),Z(q[1])));g.stroke()});
+ const e=P[P.length-1];g.fillStyle='#1e7bff';g.strokeStyle='#fff';g.lineWidth=w*.6;g.beginPath();g.arc(X(e[0]),Z(e[1]),w*1.4,0,7);g.fill();g.stroke()}
 // velká mapa a navigace
 const bm=$('bm'),bg2=bm.getContext('2d'),MR=(BX1-BX0)/(BZ*2);let navT=-1;
 function drawBig(){const dpr=Math.min(devicePixelRatio||1,2),cw2=bm.clientWidth,ch2=cw2/MR;bm.width=cw2*dpr;bm.height=ch2*dpr;const g=bg2,k=cw2/(BX1-BX0),X=x=>(x-BX0)*k,Z=z=>(z+BZ)*k;
@@ -1221,6 +1234,7 @@ function drawBig(){const dpr=Math.min(devicePixelRatio||1,2),cw2=bm.clientWidth,
  g.fillStyle='#c77dff';PK.forEach(p=>g.fillRect(X(p.x)-3,Z(p.z)-3,6,6));
  g.fillStyle='#7fd3ff';DC.forEach(c=>{g.save();g.translate(X(c.g.position.x),Z(c.g.position.z));g.rotate(-c.r);g.fillRect(-1*k,-2.1*k,2*k,4.2*k);g.restore()});
  if(mis){g.fillStyle='#ffd84d';g.beginPath();g.arc(X(mis.d.x),Z(mis.d.z),7,0,7);g.fill()}
+ nrT=0;navRouteUpd(performance.now());drawRoute(g,X,Z,4);
  E.forEach(e=>{const b=e.userData.boss;g.fillStyle=e.userData.pol?'#4d8dff':b?'#ff4dd2':'#ff3b3b';g.beginPath();g.arc(X(e.position.x),Z(e.position.z),b?7:3.5,0,7);g.fill()});
  const fs=Math.max(11,Math.min(15,cw2/70));g.font='bold '+fs+'px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';
  const LB=[],lab=(t,x,z,c)=>{const w=g.measureText(t).width+12,h=fs*1.6;for(const dz of [0,-h-2,h+2,-2*h-4,2*h+4]){const y=z+dz;if(!LB.some(r=>Math.abs(r[0]-x)<(r[2]+w)/2+2&&Math.abs(r[1]-y)<h+1)){z=y;break}}LB.push([x,z,w]);g.fillStyle='#000c';g.fillRect(x-w/2,z-h/2,w,h);g.fillStyle=c;g.fillText(t,x,z)};
@@ -1303,7 +1317,7 @@ climbUpd(now);washUpd(now,dt);hygUpd(now,dt);animUpd(now);tjUpd(now,dt);if(birdW
  dmo=Math.max(0,dmo-dt*1.5);$('dm').style.opacity=dmo;
  if(pb>=0){const H=HL[pb];inL.position.set(H.x,H.h-.6,H.z);inL.intensity=1.6}else inL.intensity=0;
  jobUpd(now);hudUpd(now);robUpd(dt,now,pb);callUpd(now);waterUpd(dt);gymUpd(now);fleeUpd(dt,now);aniUpd(dt,now);boatAI(dt,now);fireUpd(now);gun.visible=!drv&&!gym&&!swim&&!zoomOn&&!climb&&!shw&&view===0;wheelUI(now);fuelUI();{const u=!drv&&C.position.y<.04&&inWater(C.position.x,C.position.z);$('uw').style.display=u?'block':'none'}if(drv)ME.g.visible=false;cullUpd(now);sayUpd(now);if(mis){mis.mk.position.y=2.9+Math.sin(now/250)*.2;mis.mk.rotation.y+=dt*2}if(PCARS.length){const f=(now/250|0)%2;PCARS.forEach(p=>{const g=p.g;g.children[g.children.length-4].visible=!!f;g.children[g.children.length-3].visible=!f})}
- navUpd();act=findAct();const lb=act?act.l:'';if(lb!==tb.dataset.l){tb.dataset.l=lb;tb.textContent=lb;tb.style.display=lb?'block':'none'}
+ navUpd();navRouteUpd(now);act=findAct();const lb=act?act.l:'';if(lb!==tb.dataset.l){tb.dataset.l=lb;tb.textContent=lb;tb.style.display=lb?'block':'none'}
  if(now>mmT){mmT=now+120;drawMM(now);$('sw').style.display=inv.length>1&&!drv?'block':'none'}
 }
 // odrazy: HDRI obloha (Poly Haven, CC0)
