@@ -436,6 +436,7 @@ const FX=[],fxg=new THREE.BoxGeometry(.06,.06,.06),fm1=new THREE.MeshBasicMateri
 function fx(p,en,tr){for(let i=0;i<(en?8:6);i++){const m=new THREE.Mesh(fxg,en?fm1:fm2);m.position.copy(p);m.userData={v:new THREE.Vector3((Math.random()-.5)*3,Math.random()*3,(Math.random()-.5)*3),t:.5};S.add(m);FX.push(m)}
  const a=mf.getWorldPosition(new THREE.Vector3()),l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,p.clone()]),new THREE.LineBasicMaterial({color:tr||0xffe9a8,transparent:true,opacity:.8}));l.userData={t:tr?.1:.06};S.add(l);FX.push(l)}
 const PK=[],tb=$('tb'),fb=$('fb'),jb=$('jb');
+let OWNER=localStorage.getItem('arena3d_owner')==='1';
 function ban(t,ms){const b=$('ban');b.textContent=t;b.style.opacity=1;clearTimeout(ban.t);ban.t=setTimeout(()=>b.style.opacity=0,ms||1200)}
 function setGun(){if(!GMOD[cw]){GMOD[cw]=mkGunModel(cw);gun.add(GMOD[cw])}GMOD.forEach((m,i)=>{if(m)m.visible=i===cw});const m=GMOD[cw];m.add(mf);mf.position.set(...m.userData.tip);mf.position.z-=.03;swT=.25}
 function selW(i){ci=i;cw=inv[ci].w;rid++;reloading=false;setGun();upd()}
@@ -713,7 +714,7 @@ function shopItems(k){let r=[];
  if(k==='moto')r=MOT.map((c,i)=>({n:c.n,d:'motorka, až '+c.k+' km/h',p:c.p,own:c.own,f:()=>buyMoto(i)}));
  return r}
 function openShop(H){menu=true;fire=false;jid=null;jv={x:0,y:0};kb.style.display='none';$('shT').textContent=H.n;renderShop(H);$('shop').style.display='flex'}
-function renderShop(H){$('co2').innerHTML='<span class="cc"></span>'+coins;const L2=$('shL');L2.textContent='';shopItems(H.kind).forEach(t=>{const r=document.createElement('div');r.className='it';const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');b.textContent=t.n;s.textContent=t.d;d.append(b,s);const k=document.createElement('button');k.textContent=t.btn||(t.own?'Máš':'Koupit · '+t.p);k.disabled=!!t.own||coins<t.p;k.onclick=()=>{if(coins<t.p||t.own)return;coins-=t.p;t.f();snd(900,.12,'sine',.06);renderShop(H);upd()};r.append(d,k);L2.append(r)})}
+function renderShop(H){$('co2').innerHTML='<span class="cc"></span>'+coins;const L2=$('shL');L2.textContent='';shopItems(H.kind).forEach(t=>{const r=document.createElement('div');r.className='it';const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');b.textContent=t.n;s.textContent=t.d;d.append(b,s);const k=document.createElement('button');const pp=OWNER?0:t.p;k.textContent=t.btn||(t.own?'Máš':OWNER&&t.p?'Vzít zdarma 👑':'Koupit · '+t.p);k.disabled=!!t.own||coins<pp;k.onclick=()=>{if(coins<pp||t.own)return;coins-=pp;t.f();snd(900,.12,'sine',.06);renderShop(H);upd()};r.append(d,k);L2.append(r)})}
 function closeShop(){menu=false;$('shop').style.display='none'}
 $('shX').onclick=closeShop;
 // auta: nastoupit, řídit, vystoupit
@@ -1102,7 +1103,7 @@ DEST.push(...HOUSES.slice(-6),{n:'Jezero – molo',x:56,z:84},{n:'Kemp',x:121,z:
 // benzín: ukazatel při jízdě, tankování za 2 coiny (na benzince kdykoli, jinde když dojde – přivezou kanystr)
 const nearPump=()=>drv&&Math.hypot(drv.g.position.x-113,drv.g.position.z-63)<10;
 function refuel(){const c=drv;if(!c||c.nofuel)return;if(c.fuel>=99){ban('Nádrž je plná',1000);return}if(!(c.fuel<=0||nearPump())){ban('Tankovat jde na Benzince (nebo když benzín dojde)',1800);return}
- if(coins<2){ban('Na benzín potřebuješ 2 coiny',1800);return}coins-=2;c.fuel=100;c.empt=0;upd();snd(700,.15,'sine',.06);setTimeout(()=>snd(900,.15,'sine',.06),150);ban(nearPump()?'Natankováno! −2 coiny':'Přivezli kanystr – natankováno! −2 coiny',1800)}
+ if(!OWNER){if(coins<2){ban('Na benzín potřebuješ 2 coiny',1800);return}coins-=2}c.fuel=100;c.empt=0;upd();snd(700,.15,'sine',.06);setTimeout(()=>snd(900,.15,'sine',.06),150);ban((nearPump()?'Natankováno!':'Přivezli kanystr – natankováno!')+(OWNER?' Zdarma 👑':' −2 coiny'),1800)}
 function fuelUI(){const g=$('fg'),b=$('fu'),on=!!(drv&&!drv.nofuel&&!auto),f=on?Math.ceil(drv.fuel==null?100:drv.fuel):0,show=on&&(f<=0||(nearPump()&&f<99)),k=on+'|'+f+'|'+show;if(g.dataset.k===k)return;g.dataset.k=k;
  g.style.display=on?'block':'none';b.style.display=show?'block':'none';if(on){g.firstChild.textContent=(f<=0?'⛽ Došel benzín!':'⛽ Benzín '+f+' %');g.lastChild.style.width=f+'%';g.className=f<20?'low':''}}
 // sprcha s animací + hygiena (po 3 dnech a 3 nocích musíš do sprchy)
@@ -1493,6 +1494,16 @@ LM.onProgress=(u,l,n)=>{if($('go').disabled)$('go').textContent='Načítám graf
 const ready=()=>{const g=$('go');if(g.disabled){g.disabled=false;g.textContent='Hrát'}};LM.onLoad=ready;setTimeout(ready,20000);
 function loop(t){requestAnimationFrame(loop);fpsTick(t);const dt=Math.min(.05,(t-last)/1000);last=t;if(playing&&!menu)update(dt,t);tod(dt);sky.position.copy(C.position);stars.position.copy(C.position);cl.position.copy(C.position);dl.target.position.set(pl.x,0,pl.z);R.render(S,C)}
 C.position.set(0,1.6,0);drawMM(0);requestAnimationFrame(loop);
+
+// Režim majitele: jen na tomto zařízení (localStorage). Zapnutí: ?majitel=<kód>, vypnutí: ?majitel=off
+function ownerBadge(){let e=$('own');if(!e){e=document.createElement('span');e.id='own';e.textContent=' 👑';e.title='Režim majitele – vše zdarma';$('co').append(e)}e.style.display=OWNER?'':'none'}
+(async()=>{const q=new URLSearchParams(location.search).get('majitel');if(q!==null){let on=null;
+ if(q==='off'){localStorage.removeItem('arena3d_owner');on=false}
+ else try{const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(q.trim().toLowerCase())))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(h==='d22b57af12e383b982a47d3e6f9f99be9ca06bda7222fc90df3c310ff263bd90'){localStorage.setItem('arena3d_owner','1');on=true}}catch(e){}
+ history.replaceState(null,'',location.pathname+location.hash);
+ if(on!==null){OWNER=on;ban(on?'👑 Režim majitele zapnut – na tomhle zařízení máš všechno zdarma':'Režim majitele vypnut',3500)}}
+ ownerBadge()})();
 </script><script>
 // zákaz přibližování stránky dotykem (dvojité ťuknutí, roztažení prsty) + návrat, kdyby se přiblížila
 (()=>{const no=e=>{e.preventDefault()};['gesturestart','gesturechange','gestureend','dblclick'].forEach(t=>document.addEventListener(t,no,{passive:false}));
